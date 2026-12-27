@@ -1,0 +1,50 @@
+name: Saat
+
+# GitHub'ın zamanlayıcısı saatlerce gecikebiliyor, saati bu yüzden bu iş tutar.
+# "bir-saat" ortamı her çalışmayı 60 dakika bekletir, beklerken sunucu kullanılmaz. Süre dolunca iş sonraki saati
+# kurar, 17.30'dan sonraysa Günlük Reels'i çalıştırır. O da videoyu 19.00'da yayınlar, yayınladıysa bir şey yapmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      hemen:
+        description: "Beklemeden çalış"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "43 */2 * * *" # zincir koptuysa yeniden başlatır
+      timezone: "Europe/Istanbul"
+
+permissions:
+  actions: write
+
+jobs:
+  saat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ github.event_name == 'workflow_dispatch' && !inputs.hemen && 'bir-saat' || '' }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BEKLEMELI: ${{ github.event_name == 'workflow_dispatch' && !inputs.hemen }}
+      EN_AZ: 60 # saniye
+    steps:
+      - name: Sonraki saati kur
+        run: |
+          if [ "$BEKLEMELI" = true ]; then
+            basla=$(gh run view "$GITHUB_RUN_ID" --json createdAt --jq .createdAt)
+            if [ $(( $(date +%s) - $(date -d "$basla" +%s) )) -lt "$EN_AZ" ]; then
+              echo "Bekleme çalışmamış: Settings > Environments > bir-saat içinde Wait timer 60 olmalı."
+              exit 1
+            fi
+          fi
+          for n in 1 2 3 4 5; do
+            bekleyen=$(gh run list --workflow saat.yml --status waiting --json databaseId --jq length || echo 0)
+            if [ "$bekleyen" != 0 ] || gh workflow run saat.yml; then exit 0; fi
+            sleep 30
+          done
+          exit 1
+
+      - name: Akşamsa Günlük Reels'i çalıştır
+        if: always()
+        run: |
+          if [ "$(TZ=Europe/Istanbul date +%H%M)" -ge 1730 ]; then gh workflow run daily_reels.yml -f mod=zamanli; fi
