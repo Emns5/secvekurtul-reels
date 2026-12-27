@@ -19,7 +19,6 @@ from zoneinfo import ZoneInfo
 import requests
 from cryptography.fernet import Fernet, InvalidToken
 
-API = "https://graph.instagram.com"
 SURUM = "v26.0"
 TURKIYE = ZoneInfo("Europe/Istanbul")
 KUYRUK = Path("queue.json")
@@ -36,6 +35,9 @@ GECICI_KODLAR = {-1, 1, 2, 4, 17, 32, 341, 613, 9007}  # sunucu hatası, hız s�
 
 token = ILK_TOKEN
 yeni_token_dosyasi = None  # doluysa sıradaki kayıtta token.enc'e yazılır
+# Meta iki tür token veriyor. "IG" ile başlayan 60 günlüktür ve yenilenir, "EAA" ile başlayanın süresi dolmaz.
+ESKI_TUR = ILK_TOKEN.startswith("IG")
+API = "https://graph.instagram.com" if ESKI_TUR else "https://graph.facebook.com"
 
 
 class Dur(Exception):
@@ -105,8 +107,10 @@ def istek(yontem, yol, veri):
         raise Dur("Token geçersiz ya da süresi dolmuş. Meta panelinden yeni token al, Settings > Secrets and "
                   f"variables > Actions > IG_ACCESS_TOKEN içine yapıştır. Ayrıntı: {metin}")
     if kod in (3, 10) or kod in range(200, 300):
-        raise Dur(f"Token'da instagram_business_content_publish izni yok. Ayrıntı: {metin}")
-    if kod == 368 or alt in (33, 2207042, 2207051):  # engel, yanlış hesap, günlük sınır, spam sınırı
+        raise Dur(f"Token'da paylaşım izni (content_publish) yok. Ayrıntı: {metin}")
+    if alt == 33:
+        raise Dur(f"Token bu hesabı göremiyor. Token'ı alırken secvekurtul'u seç, IG_USER_ID'yi kontrol et. Ayrıntı: {metin}")
+    if kod == 368 or alt in (2207042, 2207051):  # engel, günlük sınır, spam sınırı
         raise Dur(f"Instagram bu hesap için isteği reddetti. Ayrıntı: {metin}")
     if hata.get("is_transient") or y.status_code >= 500 or kod in GECICI_KODLAR:
         raise Gecici(metin)
@@ -126,9 +130,11 @@ def api(yontem, yol, deneme=4, **veri):
 
 
 def token_hazirla():
-    """Token'ı haftada bir yeniler. Yenisi token.enc'te şifreli durur, anahtarı Secrets'taki token'dır.
+    """60 günlük token'ı haftada bir yeniler. Yenisi token.enc'te şifreli durur, anahtarı Secrets'taki token'dır.
     Secrets'a yeni token yazılırsa eski dosya açılmaz, yeni token'dan devam edilir."""
     global token, yeni_token_dosyasi
+    if not ESKI_TUR:
+        return
     kilit = Fernet(base64.urlsafe_b64encode(hashlib.sha256(f"reels:{ILK_TOKEN}".encode()).digest()))
     try:
         kayit = json.loads(kilit.decrypt(TOKEN_DOSYASI.read_bytes()))
@@ -295,6 +301,18 @@ def yayinla(konteyner):
 
 # ------------------------------------------------------------ ana akış
 
+def hesap_kontrolu():
+    """Token gerçekten bu Instagram hesabına mı ait?"""
+    if ESKI_TUR:
+        ben = api("GET", "me", fields="user_id,username")
+        ben = ben["data"][0] if "data" in ben else ben
+        if str(ben.get("user_id")) != IG_ID:
+            raise Dur(f"IG_USER_ID yanlış. Bu token @{ben.get('username')} hesabının, numarası {ben.get('user_id')}.")
+    else:
+        ben = api("GET", IG_ID, fields="username")
+    yaz(f"Hesap: @{ben.get('username')}")
+
+
 def deneme_kontrolu(videolar):
     bekleyen = [v for v in videolar if not v.get("published")]
     linkler = [video_linki(v["video"]) for v in bekleyen] + [kapak_linki(v["cover"]) for v in bekleyen if v.get("cover")]
@@ -307,11 +325,7 @@ def calistir():
     if not (IG_ID and ILK_TOKEN):
         raise Dur("Secrets eksik. Adları birebir IG_ACCESS_TOKEN ve IG_USER_ID olmalı.")
     token_hazirla()
-    ben = api("GET", "me", fields="user_id,username")
-    ben = ben["data"][0] if "data" in ben else ben
-    if str(ben.get("user_id")) != IG_ID:
-        raise Dur(f"IG_USER_ID yanlış. Bu token @{ben.get('username')} hesabının, numarası {ben.get('user_id')}.")
-    yaz(f"Hesap: @{ben.get('username')}")
+    hesap_kontrolu()
     videolar = kuyruk_oku()["videos"]
     if MOD == "deneme":
         deneme_kontrolu(videolar)
@@ -363,7 +377,7 @@ def calistir():
             try:
                 api("POST", f"{medya}/comments", deneme=2, message=v["first_comment"])
             except (Dur, VideoHatasi, Gecici) as e:
-                yaz(f"İlk yorum yazılamadı, instagram_business_manage_comments izni gerekiyor: {e}")
+                yaz(f"İlk yorum yazılamadı, token'da manage_comments izni gerekiyor: {e}")
         for bozuk, hata in atla.items():  # başka video çıktıysa sorun bu dosyalarda, bir daha denenmez
             videolar = kaydet(bozuk, "Atlandı", error=hata)
             uyar(f"Atlanan video: {bozuk}", f"{hata}\nDüzeltince queue.json'da bu videonun error satırını sil.")

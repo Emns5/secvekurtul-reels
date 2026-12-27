@@ -32,4 +32,6 @@ Her gün Türkiye saatiyle 08.00'de `queue.json`'daki sıradaki videoyu @secveku
 
 ## Token
 
-Haftada bir kendiliğinden yenilenir ve `token.enc` içinde şifreli durur. Anahtarı Secrets'taki token'dır, o yüzden süresi dolsa bile o token'ı kimseyle paylaşma. Bir sorun çıkarsa repoda **Issue** açılır ve GitHub sana e-posta yollar. Yeni token aldığında `IG_ACCESS_TOKEN`'ı değiştirmen yeter.
+`EAA` ile başlayan token'ın süresi dolmuyor. `IG` ile başlayan 60 günlük, onu sistem haftada bir kendisi yeniler ve `token.enc` içinde şifreli saklar. İkisini de kimseyle paylaşma, süresi dolmuş olsa bile.
+
+Bir sorun çıkarsa repoda **Issue** açılır ve GitHub sana e-posta yollar. Yeni token aldığında `IG_ACCESS_TOKEN`'ı değiştirmen yeter.
