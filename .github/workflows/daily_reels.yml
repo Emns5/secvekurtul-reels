@@ -1,0 +1,46 @@
+name: Günlük Reels
+
+on:
+  schedule:
+    - cron: "35 7 * * *" # 07.35'te başlar, videoyu hazırlar, saat tam 08.00'de yayınlar
+      timezone: "Europe/Istanbul"
+    - cron: "20 8 * * *" # yedek: ilki atlanırsa bu paylaşır, atlanmadıysa hiçbir şey yapmaz
+      timezone: "Europe/Istanbul"
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "deneme: yayınlamadan her şeyi dener. paylas: sıradaki videoyu hemen yayınlar."
+        type: choice
+        options:
+          - deneme
+          - paylas
+        default: deneme
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: reels
+
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - run: pip install -r requirements.txt
+
+      - name: Sıradaki videoyu paylaş
+        run: python publish.py
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PAYLASIM_SAATI: "08:00"
+          MOD: ${{ github.event_name == 'schedule' && 'zamanli' || inputs.mod }}
