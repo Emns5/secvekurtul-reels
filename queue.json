@@ -16,10 +16,28 @@
       "published": false
     },
     {
-      "video": "mah_son_dilim.mp4",
-      "cover": "mah_son_dilim.jpg",
-      "caption": "Hâkim sensin ⚖️ Dava 1: Son dilim\nSon dilimi sormadan yedi 🍕\n\n🅰️ Mert haklı\n🅱️ Can haklı\n\n#pizza #mizah #kanka #secvekurtul",
-      "first_comment": "Kararını yaz: A mı, B mi? Bir de cezayı sen ver 👇",
+      "video": "son_otobus_3.mp4",
+      "cover": "son_otobus_3.jpg",
+      "date": "2026-12-30",
+      "vote": {
+        "post": "https://www.instagram.com/p/Dhdy8sHprN6/",
+        "until": "2026-12-29T20:00",
+        "options": {
+          "A": [
+            "aç",
+            "açsın",
+            "açalım"
+          ],
+          "B": [
+            "açma",
+            "açmasın",
+            "açmayalım"
+          ]
+        },
+        "video": "son_otobus_3_{oy}.mp4"
+      },
+      "caption": "49 il kaldı, sadece biri kurtulacak 🗺️\nMemleketini yaz, en çok yazılan ayakta kalsın.\nHemşehrini etiketle, şehrin düşmesin.\nİstanbul çoktan sustu, onu yazma.\n\nKurgudur. #zombi #81il #memleket #secvekurtul",
+      "first_comment": "Kişi başı bir şehir. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
@@ -31,26 +49,50 @@
       "published": false
     },
     {
+      "video": "son_otobus_4.mp4",
+      "cover": "son_otobus_4.jpg",
+      "date": "2027-01-01",
+      "vote": {
+        "post": "son_otobus_3.mp4",
+        "options": "iller",
+        "except": [
+          "Istanbul"
+        ],
+        "video": "son_otobus_4_{son_otobus_3}_{oy}.mp4"
+      },
+      "caption": "Bu bölümü bir sesli, bir de sesini kapatıp izle 🔇\n🅰️ Dinle: Annen geri gelir.\n🅱️ Sesi kapat: Annene ne olduğunu hiç öğrenemezsin.\nSen kime inanıyorsun?\n\nKurgudur. #korku #gerilim #senaryo #secvekurtul",
+      "first_comment": "A: Sese inan, B: Yazıya inan. Oylama {oylama_sonu}'de bitiyor.",
+      "published": false
+    },
+    {
       "video": "belge_2027_kankalik.mp4",
       "cover": "belge_2027_kankalik.jpg",
       "caption": "2027'de de yanında olacak kişiye gönder 🤝\nSözleşme hazır, imzası eksik.\n\n#2027 #yeniyıl #kanka #secvekurtul",
       "first_comment": "İmzalayacak kişiyi etiketle ✍️",
-      "date": "2027-01-01",
       "published": false
     },
     {
-      "video": "kelime_2027.mp4",
-      "cover": "kelime_2027.jpg",
-      "caption": "İlk gördüğün 3 kelime 2027'n 🔎\nDurdurmadan bak, gözüne ilk çarpanları yaz.\nMakarna çıkana afiyet olsun.\n\n#2027 #yeniyıl #kelimebulmaca #secvekurtul",
-      "first_comment": "İlk gördüğün 3 kelimeyi yaz 👇 Hile yok.",
-      "date": "2027-01-02",
-      "published": false
-    },
-    {
-      "video": "sec_otobus_koltugu.mp4",
-      "cover": "sec_otobus_koltugu.jpg",
-      "caption": "12 saat yolun var, bir koltuk seç 🚌\nYanına kim oturdu? Sonradan yer değiştirmek yok.\nMuavin çıkan şanslı, çay sınırsız.\n\n#otobüs #yolculuk #mizah #secvekurtul",
-      "first_comment": "Kaç numarayı seçtin, yanına kim oturdu? 👇",
+      "video": "son_otobus_5.mp4",
+      "cover": "son_otobus_5.jpg",
+      "date": "2027-01-03",
+      "vote": {
+        "post": "son_otobus_4.mp4",
+        "options": {
+          "A": [
+            "dinle",
+            "dinlesin",
+            "sese inan"
+          ],
+          "B": [
+            "sesi kapat",
+            "kapat",
+            "yazıya inan"
+          ]
+        },
+        "video": "son_otobus_5_{son_otobus_4}_{oy}.mp4"
+      },
+      "caption": "Bu gece 00.00'da telefonun çalacak. Arayan annense dikkat et 📱\n🅰️ Hattı kapat: Türkiye uyanır, annenin sesi silinir.\n🅱️ Kapatma: Annen her gece arar, Türkiye uyanmaz.\n1. bölümü bir daha izle, ipucu oradaydı.\n\nKurgudur. #korku #gerilim #senaryo #secvekurtul",
+      "first_comment": "A: Kapat, B: Kapatma. Oylama {oylama_sonu}'de bitiyor, final ertesi akşam 19.00'da.",
       "published": false
     },
     {
@@ -59,6 +101,53 @@
       "caption": "Sabah 08.00'de 81 ilin 41'inde güneş doğmamış oluyor 🌑\nŞehrin hangi tarafta? Liste sonda, durdur ve bul.\n\n4 Ocak 2027, düz ufka göre hesap. Harita: © OpenStreetMap\n#okul #sabah #81il #secvekurtul",
       "first_comment": "Okula ya da işe karanlıkta giden el kaldırsın 🙋",
       "date": "2027-01-04",
+      "published": false
+    },
+    {
+      "video": "son_otobus_final.mp4",
+      "cover": "son_otobus_final.jpg",
+      "date": "2027-01-05",
+      "vote": {
+        "post": "son_otobus_5.mp4",
+        "options": {
+          "A": [
+            "kapat",
+            "hattı kapat",
+            "kapatsın"
+          ],
+          "B": [
+            "kapatma",
+            "kapatmasın"
+          ]
+        },
+        "video": "son_otobus_final_{son_otobus_4}_{oy}.mp4"
+      },
+      "caption": {
+        "A": "Sana \"eşek sıpası\" diyen tek kişiyi etiketle ❤️\nSıradaki hikâyeyi sen seç:\n🅰️ Boğaz bir gecede kurudu, dibinde bir kapı var.\n🅱️ 85 milyon kişi aynı gece aynı rüyayı gördü.\n\nKurgudur. #final #anne #senaryo #secvekurtul",
+        "B": "Bu gece telefonun çalarsa açma 📵\nSıradaki hikâyeyi sen seç:\n🅰️ Boğaz bir gecede kurudu, dibinde bir kapı var.\n🅱️ 85 milyon kişi aynı gece aynı rüyayı gördü.\n\nKurgudur. #final #korku #senaryo #secvekurtul"
+      },
+      "first_comment": "A: Boğaz, B: Rüya. Oylama {oylama_sonu}'de bitiyor.",
+      "published": false
+    },
+    {
+      "video": "kelime_2027.mp4",
+      "cover": "kelime_2027.jpg",
+      "caption": "İlk gördüğün 3 kelime 2027'n 🔎\nDurdurmadan bak, gözüne ilk çarpanları yaz.\nMakarna çıkana afiyet olsun.\n\n#2027 #yeniyıl #kelimebulmaca #secvekurtul",
+      "first_comment": "İlk gördüğün 3 kelimeyi yaz 👇 Hile yok.",
+      "published": false
+    },
+    {
+      "video": "mah_son_dilim.mp4",
+      "cover": "mah_son_dilim.jpg",
+      "caption": "Hâkim sensin ⚖️ Dava 1: Son dilim\nSon dilimi sormadan yedi 🍕\n\n🅰️ Mert haklı\n🅱️ Can haklı\n\n#pizza #mizah #kanka #secvekurtul",
+      "first_comment": "Kararını yaz: A mı, B mi? Bir de cezayı sen ver 👇",
+      "published": false
+    },
+    {
+      "video": "sec_otobus_koltugu.mp4",
+      "cover": "sec_otobus_koltugu.jpg",
+      "caption": "12 saat yolun var, bir koltuk seç 🚌\nYanına kim oturdu? Sonradan yer değiştirmek yok.\nMuavin çıkan şanslı, çay sınırsız.\n\n#otobüs #yolculuk #mizah #secvekurtul",
+      "first_comment": "Kaç numarayı seçtin, yanına kim oturdu? 👇",
       "published": false
     },
     {
@@ -181,14 +270,6 @@
       "published": false
     },
     {
-      "video": "belge_karne.mp4",
-      "cover": "belge_karne.jpg",
-      "caption": "Bu karneyi kankana gönder 🎒\nVaktinde gelme: 1. Dedikodu: 5 üzerinden 10.\n\n#karne #karnegünü #kanka #secvekurtul",
-      "first_comment": "Kankanın vaktinde gelme notu kaç? Etiketle.",
-      "date": "2027-01-22",
-      "published": false
-    },
-    {
       "video": "dedem_gruba_katildi.mp4",
       "cover": "dedem_gruba_katildi.jpg",
       "caption": "Altı yıl önce ölen deden aile grubuna katıldı ve yazıyor 📱\n🅰️ Cevap ver\n🅱️ Gruptan at\nSen ne yapardın?\n\n#korku #gerilim #ailegrubu #secvekurtul",
@@ -214,6 +295,14 @@
       "cover": "bey_sasirtmaca_1.jpg",
       "caption": "5 soru, hızlı cevap ver 🧠\nDüşünmeden cevaplayan yanıyor.\n\n#şaşırtmaca #bilmece #zeka #beyin #secvekurtul",
       "first_comment": "5'te kaç yaptın? Hangisinde yandın? 👇",
+      "published": false
+    },
+    {
+      "video": "belge_karne.mp4",
+      "cover": "belge_karne.jpg",
+      "caption": "Bu karneyi kankana gönder 🎒\nVaktinde gelme: 1. Dedikodu: 5 üzerinden 10.\n\n#karne #karnegünü #kanka #secvekurtul",
+      "first_comment": "Kankanın vaktinde gelme notu kaç? Etiketle.",
+      "date": "2027-01-22",
       "published": false
     }
   ]

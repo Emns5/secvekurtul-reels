@@ -1,6 +1,6 @@
 # Günlük Reels
 
-Her gün Türkiye saatiyle 08.00'de `queue.json`'daki sıradaki videoyu @secvekurtul hesabında paylaşır.
+Her gün Türkiye saatiyle 19.00'da `queue.json`'daki sıradaki videoyu @secvekurtul hesabında paylaşır. Oylamalı bölümlerde yorumlardaki oyları sayar, kazanan hâli çıkarır.
 
 ## Yeni video eklemek
 
@@ -24,11 +24,34 @@ Her gün Türkiye saatiyle 08.00'de `queue.json`'daki sıradaki videoyu @secveku
 | `cover`, `first_comment` | İsteğe bağlı. |
 | `date` | İsteğe bağlı. `"2026-12-31"` yazarsan video yalnızca o gün çıkar, o gün geçerse atlanır. |
 | `ai_label` | Yazmazsan AI etiketi eklenir. Yapay zekâ kullanılmayan video için `false` yaz. |
+| `vote` | Oylamalı bölüm, aşağıda. |
 | `published` ve sonrası | Sistem doldurur. |
+
+## Oylamalı bölüm
+
+```json
+{
+  "video": "bolum_3.mp4",
+  "date": "2026-12-30",
+  "vote": {
+    "post": "https://www.instagram.com/p/KOD/",
+    "options": { "A": ["aç", "açsın"], "B": ["açma", "açmasın"] },
+    "video": "bolum_3_{oy}.mp4"
+  }
+}
+```
+
+- `post`: oyların yazıldığı gönderinin linki, ya da kuyruktaki önceki bölümün adı (`"bolum_2.mp4"`).
+- `options`: seçenekler ve onların yerine geçen sözler. `"iller"` yazarsan 81 il ve plaka kodu sayılır, `except` sayılmayacak illerdir.
+- `video`: `{oy}` yerine kazanan yazılır. Önceki bir bölümde çıkan seçenek de girebilir: `"bolum_4_{bolum_3}_{oy}.mp4"`.
+- `until`: isteğe bağlı bitiş saati. Yazmazsan oylama, gönderi çıktıktan sonraki gün 20.00'de biter. İlk yorumda `{oylama_sonu}` yazan yere bu tarih gelir.
+- `caption` her seçenek için ayrı olabilir: `{ "A": "...", "B": "..." }`.
+
+Kişi başı ilk oy sayılır, hesabın kendi yorumu sayılmaz, eşitlikte ilk oyu alan kazanır. Hiç oy yoksa ya da kazananın dosyası yüklü değilse o akşam sıradaki video çıkar, bölüm ilk boş akşama kalır.
 
 ## Saati değiştirmek
 
-`.github/workflows/daily_reels.yml` içinde üç yer. 20.00 için: `35 7` yerine `35 19`, `20 8` yerine `20 20`, `"08:00"` yerine `"20:00"`.
+`.github/workflows/daily_reels.yml` içinde üç yer. 21.00 için: `35 18` yerine `35 20`, `20 19` yerine `20 21`, `"19:00"` yerine `"21:00"`. `10 20` olan satır biten oylamayı sayar, o kalsın.
 
 ## Token
 

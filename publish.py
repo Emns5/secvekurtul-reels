@@ -1,6 +1,6 @@
 """Kuyruktaki sıradaki videoyu Instagram'da Reels olarak paylaşır.
 
-MOD=zamanli : her günkü otomatik çalışma. Videoyu önceden hazırlar, PAYLASIM_SAATI gelince yayınlar.
+MOD=zamanli : her günkü otomatik çalışma. Biten oylamayı sayar, videoyu önceden hazırlar, PAYLASIM_SAATI gelince yayınlar.
 MOD=paylas  : sıradaki videoyu beklemeden yayınlar.
 MOD=deneme  : hiçbir şey yayınlamaz. Token'ı, hesabı, linkleri ve Instagram'ın videoyu işlemesini dener.
 """
@@ -8,9 +8,12 @@ import base64
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
+import unicodedata
+from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote
@@ -25,7 +28,7 @@ KUYRUK = Path("queue.json")
 TOKEN_DOSYASI = Path("token.enc")  # yenilenen token, şifreli
 
 MOD = os.getenv("MOD", "deneme")
-PAYLASIM_SAATI = os.getenv("PAYLASIM_SAATI", "08:00")
+PAYLASIM_SAATI = os.getenv("PAYLASIM_SAATI", "19:00")
 IG_ID = os.getenv("IG_USER_ID", "").strip()
 ILK_TOKEN = os.getenv("IG_ACCESS_TOKEN", "").strip()
 REPO = os.getenv("GITHUB_REPOSITORY", "")
@@ -34,6 +37,7 @@ ACTIONS = os.getenv("GITHUB_ACTIONS") == "true"
 GECICI_KODLAR = {-1, 1, 2, 4, 17, 32, 341, 613, 9007}  # sunucu hatası, hız sınırı, "henüz hazır değil"
 
 token = ILK_TOKEN
+hesap_adi = ""
 yeni_token_dosyasi = None  # doluysa sıradaki kayıtta token.enc'e yazılır
 # Meta iki tür token veriyor. "IG" ile başlayan 60 günlüktür ve yenilenir, "EAA" ile başlayanın süresi dolmaz.
 ESKI_TUR = ILK_TOKEN.startswith("IG")
@@ -218,11 +222,157 @@ def kaydet(ad, mesaj, **alanlar):
 
 
 def siradaki(videolar, atla):
-    """Bugüne tarih verilmiş video varsa o, yoksa sıradaki tarihsiz video."""
+    """Önce bugünün tarihlisi, sonra oy beklerken günü geçen bölüm, sonra sıradaki tarihsiz video."""
     bugun = simdi().date().isoformat()
-    adaylar = [v for v in videolar if not (v.get("published") or v.get("error") or v["video"] in atla)]
-    return next((v for v in adaylar if v.get("date") == bugun), None) or \
-        next((v for v in adaylar if not v.get("date")), None)
+    bekleyen = [v for v in videolar if not (v.get("published") or v.get("error") or v["video"] in atla)]
+    adaylar = [v for v in bekleyen if v.get("date") == bugun]
+    adaylar += [v for v in bekleyen if v.get("vote") and v.get("date", bugun) < bugun]
+    adaylar += [v for v in bekleyen if not v.get("date")]
+    return next(filter(None, (kazanani_koy(v, videolar) for v in adaylar)), None)
+
+
+# ------------------------------------------------------------ oylama
+
+# Plaka sırasıyla: sadece "58" yazan da oy vermiş olur.
+ILLER = """Adana Adiyaman Afyonkarahisar Agri Amasya Ankara Antalya Artvin Aydin Balikesir Bilecik Bingol Bitlis Bolu
+Burdur Bursa Canakkale Cankiri Corum Denizli Diyarbakir Edirne Elazig Erzincan Erzurum Eskisehir Gaziantep Giresun
+Gumushane Hakkari Hatay Isparta Mersin Istanbul Izmir Kars Kastamonu Kayseri Kirklareli Kirsehir Kocaeli Konya Kutahya
+Malatya Manisa Kahramanmaras Mardin Mugla Mus Nevsehir Nigde Ordu Rize Sakarya Samsun Siirt Sinop Sivas Tekirdag Tokat
+Trabzon Tunceli Sanliurfa Usak Van Yozgat Zonguldak Aksaray Bayburt Karaman Kirikkale Batman Sirnak Bartin Ardahan
+Igdir Yalova Karabuk Kilis Osmaniye Duzce""".split()
+IL_ADLARI = {il.lower(): il for il in ILLER} | {
+    "afyon": "Afyonkarahisar", "antep": "Gaziantep", "urfa": "Sanliurfa", "maras": "Kahramanmaras",
+    "kmaras": "Kahramanmaras", "izmit": "Kocaeli", "gebze": "Kocaeli", "adapazari": "Sakarya", "antakya": "Hatay",
+    "iskenderun": "Hatay", "icel": "Mersin", "tarsus": "Mersin", "dersim": "Tunceli"}
+IL_EKI = re.compile(r"(l[iu](y[iu][mz]|lar|ler)?|[dt][ae]n?|[iu]?m)?")  # Sivaslıyım, Rize'den, Konyam
+AYLAR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
+GUNLER = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
+
+
+def oylama_sonu(cikis):
+    """Oylama, video çıktıktan sonraki gün 20.00'de biter."""
+    return (cikis + timedelta(days=1)).replace(hour=20, minute=0, second=0, microsecond=0)
+
+
+def tarih_yaz(an):
+    return f"{an.day} {AYLAR[an.month - 1]} {GUNLER[an.weekday()]} {an:%H.%M}"
+
+
+def duz(metin):
+    """Karşılaştırma için: küçük harf, ç/ğ/ı/ö/ş/ü düz, noktalama ve @etiketler yok."""
+    metin = re.sub(r"@[\w.]+", " ", metin).replace("🅰", " a ").replace("🅱", " b ")
+    metin = unicodedata.normalize("NFKD", metin).lower().replace("ı", "i")
+    metin = "".join(h for h in metin if not unicodedata.combining(h))
+    return " ".join(re.findall(r"[a-z0-9]+", metin))
+
+
+def oy_bul(yorum, secenekler, haric=()):
+    """Yorumdaki oyu döndürür. Oy yoksa ya da iki seçenek birden yazılmışsa None."""
+    metin = duz(yorum)
+    kelimeler = metin.split()
+    if secenekler == "iller":
+        if len(kelimeler) == 1 and kelimeler[0].isdigit() and 1 <= int(kelimeler[0]) <= 81:
+            kelimeler = [ILLER[int(kelimeler[0]) - 1].lower()]
+        return next((il for k in kelimeler for ad, il in IL_ADLARI.items()
+                     if il not in haric and k.startswith(ad) and IL_EKI.fullmatch(k[len(ad):])), None)
+    tek_harf = len(kelimeler) == 1 and len(set(metin)) == 1  # "AAAA"
+    bulunan = {s for s in secenekler if s.lower() in kelimeler or tek_harf and metin[0] == s.lower()}
+    if not bulunan:
+        bulunan = {s for s, sozler in secenekler.items() for soz in sozler if f" {duz(soz)} " in f" {metin} "}
+    return bulunan.pop() if len(bulunan) == 1 else None
+
+
+def sayfalar(yol, **veri):
+    """Bir listenin bütün sayfalarındaki kayıtları sırayla verir."""
+    while True:
+        cevap = api("GET", yol, limit=50, **veri)
+        yield from cevap.get("data", [])
+        sonraki = cevap.get("paging", {}).get("cursors", {}).get("after")
+        if not cevap.get("data") or not sonraki or sonraki == veri.get("after"):
+            return
+        veri["after"] = sonraki
+
+
+def oylanan_gonderi(post, videolar):
+    """Oyların yazıldığı gönderinin numarası ve çıkış anı. Daha çıkmadıysa None."""
+    if post.startswith("http"):
+        kod = post.rstrip("/").split("/")[-1]
+        for g in sayfalar(f"{IG_ID}/media", fields="id,permalink,timestamp"):
+            if g.get("permalink", "").rstrip("/").endswith("/" + kod):
+                return g["id"], datetime.strptime(g["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(TURKIYE)
+        raise VideoHatasi(f"{post} hesapta bulunamadı.")
+    v = next((v for v in videolar if v["video"] == post and v.get("media_id")), None)
+    return v and (v["media_id"], datetime.fromisoformat(v["published_at"]))
+
+
+def oylari_oku(medya, oylama):
+    """Yorumlardaki ve yanıtlardaki oylar, eskiden yeniye: [(an, seçenek)]. Kişi başı ilk oy, hesabın kendisi hariç."""
+    alanlar = "id,text,username,timestamp"
+    yorumlar = []
+    for y in sayfalar(f"{medya}/comments", fields=f"{alanlar},replies.limit(50){{{alanlar}}}"):
+        yanitlar = y.get("replies", {})
+        cok = len(yanitlar.get("data", [])) >= 50
+        yorumlar += [y, *(sayfalar(f"{y['id']}/replies", fields=alanlar) if cok else yanitlar.get("data", []))]
+    oylar = {}
+    for y in sorted(yorumlar, key=lambda y: y["timestamp"]):
+        kisi = y.get("username") or y["id"]
+        secim = oy_bul(y.get("text", ""), oylama["options"], oylama.get("except", ()))
+        if secim and kisi != hesap_adi and kisi not in oylar:
+            oylar[kisi] = datetime.strptime(y["timestamp"], "%Y-%m-%dT%H:%M:%S%z"), secim
+    return list(oylar.values())
+
+
+def oylari_say(videolar):
+    """Oylaması biten bölümün kazananını queue.json'a yazar. Hiç oy yoksa bölüm bekler, ilk gelen oy belirler."""
+    for v in list(videolar):
+        oylama = v.get("vote")
+        if not oylama or oylama.get("winner") or v.get("published"):
+            continue
+        try:
+            gonderi = oylanan_gonderi(oylama["post"], videolar)
+            if not gonderi:
+                continue
+            oylar = oylari_oku(gonderi[0], oylama)
+        except (Dur, VideoHatasi, Gecici) as e:
+            uyar("Oylar okunamadı", f"{v['video']} için oylar sayılamadı: {e}")
+            continue
+        bitis = datetime.fromisoformat(oylama["until"]).replace(tzinfo=TURKIYE) if oylama.get("until") \
+            else oylama_sonu(gonderi[1])
+        bitti = simdi() >= bitis
+        gecerli = [s for an, s in oylar if an <= bitis] or [s for _, s in oylar if bitti]
+        sayim = dict(Counter(gecerli).most_common())  # eşitlikte ilk oyu alan önde
+        yaz(f"Oylama ({v['video']}): " + (", ".join(f"{s} {n}" for s, n in sayim.items()) or "henüz oy yok")
+            + f". {'Bitti' if bitti else 'Bitiş'}: {tarih_yaz(bitis)}")
+        if bitti and sayim and MOD != "deneme":
+            videolar = kaydet(v["video"], "Oylama bitti", vote=oylama | {"winner": next(iter(sayim)), "count": sayim})
+    return videolar
+
+
+def oylu_dosya(v, kazanan, videolar):
+    """"bolum_4_{bolum_3}_{oy}.mp4" gibi bir kalıpta {oy} kazanan, {bolum_3} o bölümde çıkan seçenektir."""
+    secilenler = {x["video"].removesuffix(".mp4"): x["choice"] for x in videolar if x.get("choice")}
+    return v["vote"]["video"].format(oy=kazanan, **secilenler)
+
+
+def kazanani_koy(v, videolar):
+    """Oylamalı bölümü çıkacak hâline getirir. Sonuç belli değilse ya da dosyası yoksa None: o gün sıradaki çıkar."""
+    if not v.get("vote"):
+        return v
+    kazanan = v["vote"].get("winner")
+    if not kazanan:
+        yaz(f"{v['video']} oy bekliyor, bugün başka video çıkacak.")
+        return None
+    try:
+        dosya = oylu_dosya(v, kazanan, videolar)
+    except KeyError as e:
+        yaz(f"{v['video']} bekliyor, önce {e} bölümü çıkmalı.")
+        return None
+    if not link_bak(video_linki(dosya)):
+        uyar(f"Eksik video: {dosya}", f"Oylamayı {kazanan} kazandı ama bu dosya Releases'ta yok. Yükleyince ilk boş "
+             "akşam kendiliğinden çıkar.")
+        return None
+    metin = v.get("caption", "")
+    return v | {"file": dosya, "choice": kazanan, "caption": metin[kazanan] if isinstance(metin, dict) else metin}
 
 
 # ------------------------------------------------------------ video
@@ -238,16 +388,22 @@ def kapak_linki(ad):
 
 def link_bak(adres):
     """Link açılıyorsa yönlendirmeden sonraki son adresi, açılmıyorsa None döndürür."""
-    try:
-        with requests.get(adres, stream=True, timeout=60) as y:
-            return y.url if y.status_code == 200 else None
-    except requests.RequestException:
-        return None
+    for n in range(3):
+        try:
+            with requests.get(adres, stream=True, timeout=60) as y:
+                if y.status_code == 200:
+                    return y.url
+                if y.status_code == 404:
+                    return None
+        except requests.RequestException:
+            pass
+        time.sleep(10 * (n + 1))
+    return None
 
 
 def hazirla(v):
     """Videoyu Instagram'a verir, işlenmesini bekler, yayına hazır konteynerin numarasını döndürür."""
-    link = video_linki(v["video"])
+    link = video_linki(v.get("file", v["video"]))
     son_adres = link_bak(link)
     if not son_adres:
         raise VideoHatasi(f"{link} açılmıyor. Dosya Releases'ta mı, adı birebir aynı mı, repo Public mi?")
@@ -303,6 +459,7 @@ def yayinla(konteyner):
 
 def hesap_kontrolu():
     """Token gerçekten bu Instagram hesabına mı ait?"""
+    global hesap_adi
     if ESKI_TUR:
         ben = api("GET", "me", fields="user_id,username")
         ben = ben["data"][0] if "data" in ben else ben
@@ -310,12 +467,19 @@ def hesap_kontrolu():
             raise Dur(f"IG_USER_ID yanlış. Bu token @{ben.get('username')} hesabının, numarası {ben.get('user_id')}.")
     else:
         ben = api("GET", IG_ID, fields="username")
-    yaz(f"Hesap: @{ben.get('username')}")
+    hesap_adi = ben.get("username")
+    yaz(f"Hesap: @{hesap_adi}")
 
 
 def deneme_kontrolu(videolar):
     bekleyen = [v for v in videolar if not v.get("published")]
-    linkler = [video_linki(v["video"]) for v in bekleyen] + [kapak_linki(v["cover"]) for v in bekleyen if v.get("cover")]
+    dosyalar = [v["video"] for v in bekleyen if not v.get("vote")]
+    for v in (v for v in bekleyen if v.get("vote") and v["vote"]["options"] != "iller"):
+        try:  # oylamalı bölümde iki hâl de hazır olmalı. Şehirli bölümün dosyası oylama bitince yüklenir.
+            dosyalar += [oylu_dosya(v, s, videolar) for s in v["vote"]["options"]]
+        except KeyError:
+            pass
+    linkler = [video_linki(d) for d in dosyalar] + [kapak_linki(v["cover"]) for v in bekleyen if v.get("cover")]
     eksik = [a for a in linkler if not link_bak(a)]
     yaz(f"Kuyrukta {len(bekleyen)} video var. " + (f"Bulunamayan {len(eksik)} dosya:\n" + "\n".join(eksik) if eksik
                                                     else "Bütün dosyalar yerinde."))
@@ -329,6 +493,7 @@ def calistir():
     videolar = kuyruk_oku()["videos"]
     if MOD == "deneme":
         deneme_kontrolu(videolar)
+    videolar = oylari_say(videolar)
 
     atla = {}
     while len(atla) < 3:
@@ -340,12 +505,12 @@ def calistir():
         if not v:
             break
         ad = v["video"]
-        yaz(f"Sıradaki video: {ad}")
+        yaz(f"Sıradaki video: {v.get('file', ad)}")
         if v.get("container_id") and MOD != "deneme" and yayinlandi_mi(v["container_id"]):
             # Önceki çalışma yayınlamış ama kaydedememiş: yeniden yayınlama, yalnızca işaretle.
             g = son_gonderi()
             an = datetime.strptime(g["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(TURKIYE).isoformat()
-            videolar = kaydet(ad, "Paylaşılmıştı", published=True, published_at=an, by=MOD,
+            videolar = kaydet(ad, "Paylaşılmıştı", published=True, published_at=an, by=MOD, choice=v.get("choice"),
                               media_id=g["id"], permalink=g.get("permalink"), container_id=None)
             continue
         try:
@@ -370,18 +535,23 @@ def calistir():
             link = api("GET", medya, fields="permalink").get("permalink")
         except (VideoHatasi, Gecici):
             link = None
-        videolar = kaydet(ad, "Paylaşıldı", published=True, published_at=an, by=MOD,
+        videolar = kaydet(ad, "Paylaşıldı", published=True, published_at=an, by=MOD, choice=v.get("choice"),
                           media_id=medya, permalink=link, container_id=None)
         yaz(f"PAYLAŞILDI: {ad} {link or ''}")
         if v.get("first_comment"):
             try:
-                api("POST", f"{medya}/comments", deneme=2, message=v["first_comment"])
+                api("POST", f"{medya}/comments", deneme=2, message=v["first_comment"].replace(
+                    "{oylama_sonu}", tarih_yaz(oylama_sonu(simdi()))))
             except (Dur, VideoHatasi, Gecici) as e:
                 yaz(f"İlk yorum yazılamadı, token'da manage_comments izni gerekiyor: {e}")
         for bozuk, hata in atla.items():  # başka video çıktıysa sorun bu dosyalarda, bir daha denenmez
+            if any(x["video"] == bozuk and x.get("vote") for x in videolar):  # seri kopmasın, yarın yeniden denenir
+                uyar(f"Çıkamayan bölüm: {bozuk}", f"{hata}\nYarın yeniden denenecek.")
+                continue
             videolar = kaydet(bozuk, "Atlandı", error=hata)
             uyar(f"Atlanan video: {bozuk}", f"{hata}\nDüzeltince queue.json'da bu videonun error satırını sil.")
-        kalan = sum(not (x.get("published") or x.get("error")) and x.get("date", bugun) >= bugun for x in videolar)
+        kalan = sum(not (x.get("published") or x.get("error")) and bool(x.get("vote") or x.get("date", bugun) >= bugun)
+                    for x in videolar)
         if kalan <= 3:
             uyar("Kuyruk bitiyor", f"{kalan} video kaldı. Yenilerini Releases'a yükle, queue.json'a ekle.")
         return yaz(f"Kuyrukta {kalan} video kaldı.")
