@@ -1,0 +1,220 @@
+{
+  "release": "videolar",
+  "videos": [
+    {
+      "video": "harita_zombi_istanbuldan.mp4",
+      "cover": "harita_zombi_istanbuldan.jpg",
+      "caption": "Zombi İstanbul'dan yürüyerek çıktı. Sana kaç günde gelir? 🧟\nSaatte 5 km, hiç durmadan. 81 ilin listesi sonda, durdur ve bul.\nNereye kaçardın?\n\nMesafe: KGM karayolu. Harita: © OpenStreetMap\n#zombi #81il #memleket #secvekurtul",
+      "first_comment": "Kaçıncı gün geliyor, yaz. Hakkâri en şanslı 😅",
+      "published": false
+    },
+    {
+      "video": "zih_kart.mp4",
+      "cover": "zih_kart.jpg",
+      "caption": "6 karttan birini seç, gözüme bak 👁️\nKartını alacağım. Sonunda onu bulabilecek misin?\n\n#sihir #iskambil #akıloyunu #secvekurtul",
+      "first_comment": "Nasıl yaptım? Bulan yazsın 👇 İpucu: baştan bir daha izle 😉",
+      "published": false
+    },
+    {
+      "video": "mah_son_dilim.mp4",
+      "cover": "mah_son_dilim.jpg",
+      "caption": "Hâkim sensin ⚖️ Dava 1: Son dilim\nSon dilimi sormadan yedi 🍕\n\n🅰️ Mert haklı\n🅱️ Can haklı\n\n#pizza #mizah #kanka #secvekurtul",
+      "first_comment": "Kararını yaz: A mı, B mi? Bir de cezayı sen ver 👇",
+      "published": false
+    },
+    {
+      "video": "olcek_2026_fisin.mp4",
+      "cover": "olcek_2026_fisin.jpg",
+      "caption": "2026 fişin çıktı, neler harcadın? 🧾\nKalbin 38 milyon kere attı, 54 gün kaydırdın, 1.300 bardak çay içtin.\nİade yok, değişim yok.\n\nOrtalama hesap. Sosyal medya: haftada 25 saat (We Are Social 2026)\n#2026 #yeniyıl #yılsonu #secvekurtul",
+      "first_comment": "2026'yı tek kelimeyle yaz. Benimki: fiş 🧾",
+      "date": "2026-12-31",
+      "published": false
+    },
+    {
+      "video": "belge_2027_kankalik.mp4",
+      "cover": "belge_2027_kankalik.jpg",
+      "caption": "2027'de de yanında olacak kişiye gönder 🤝\nSözleşme hazır, imzası eksik.\n\n#2027 #yeniyıl #kanka #secvekurtul",
+      "first_comment": "İmzalayacak kişiyi etiketle ✍️",
+      "date": "2027-01-01",
+      "published": false
+    },
+    {
+      "video": "kelime_2027.mp4",
+      "cover": "kelime_2027.jpg",
+      "caption": "İlk gördüğün 3 kelime 2027'n 🔎\nDurdurmadan bak, gözüne ilk çarpanları yaz.\nMakarna çıkana afiyet olsun.\n\n#2027 #yeniyıl #kelimebulmaca #secvekurtul",
+      "first_comment": "İlk gördüğün 3 kelimeyi yaz 👇 Hile yok.",
+      "date": "2027-01-02",
+      "published": false
+    },
+    {
+      "video": "sec_otobus_koltugu.mp4",
+      "cover": "sec_otobus_koltugu.jpg",
+      "caption": "12 saat yolun var, bir koltuk seç 🚌\nYanına kim oturdu? Sonradan yer değiştirmek yok.\nMuavin çıkan şanslı, çay sınırsız.\n\n#otobüs #yolculuk #mizah #secvekurtul",
+      "first_comment": "Kaç numarayı seçtin, yanına kim oturdu? 👇",
+      "published": false
+    },
+    {
+      "video": "harita_okul_karanlik.mp4",
+      "cover": "harita_okul_karanlik.jpg",
+      "caption": "Sabah 08.00'de 81 ilin 41'inde güneş doğmamış oluyor 🌑\nŞehrin hangi tarafta? Liste sonda, durdur ve bul.\n\n4 Ocak 2027, düz ufka göre hesap. Harita: © OpenStreetMap\n#okul #sabah #81il #secvekurtul",
+      "first_comment": "Okula ya da işe karanlıkta giden el kaldırsın 🙋",
+      "date": "2027-01-04",
+      "published": false
+    },
+    {
+      "video": "mah_goruldu.mp4",
+      "cover": "mah_goruldu.jpg",
+      "caption": "Hâkim sensin ⚖️ Dava 2: Görüldü\nMesajı gördü, 22 saat yazmadı 👀\n\n🅰️ Elif haklı\n🅱️ Mert haklı\n\n#görüldü #mizah #kanka #secvekurtul",
+      "first_comment": "Kararını yaz: A mı, B mi? Bir de cezayı sen ver 👇",
+      "published": false
+    },
+    {
+      "video": "harita_herkes_sigar_mi.mp4",
+      "cover": "harita_herkes_sigar_mi.jpg",
+      "caption": "8,3 milyar kişi Türkiye'ye gelse sığar mı? 🌍\nTahminini yaz, sonra izle.\nBir de sağ komşun hangi ülkeden olsun?\n\nNüfus: BM 2026, yüzölçümü göller dahil. Harita: © OpenStreetMap, Natural Earth\n#dünya #nüfus #harita #secvekurtul",
+      "first_comment": "Sağ komşunun ülkesini yaz 👇",
+      "published": false
+    },
+    {
+      "video": "grup_81il_1_ilk_gun.mp4",
+      "cover": "grup_81il_1_ilk_gun.jpg",
+      "caption": "81 il aynı gruba girse ne olurdu? 📱\nŞehrin ne yazardı?\n\n#81il #memleket #mizah #secvekurtul",
+      "first_comment": "Şehrin ne yazardı? 👇",
+      "published": false
+    },
+    {
+      "video": "mah_kalorifer.mp4",
+      "cover": "mah_kalorifer.jpg",
+      "caption": "Hâkim sensin ⚖️ Dava 3: Kalorifer savaşı\nBiri kaloriferi açıyor, öbürü camı 🥶\n\n🅰️ Sevgi haklı\n🅱️ Hakan haklı\n\n#ofis #mizah #kanka #secvekurtul",
+      "first_comment": "Kararını yaz: A mı, B mi? Bir de cezayı sen ver 👇",
+      "published": false
+    },
+    {
+      "video": "par_turk_evi_1.mp4",
+      "cover": "par_turk_evi_1.jpg",
+      "caption": "5 parmağını kaldır, yaptıysan indir 🖐️\nDondurma kutusundan sarma çıktıysa bir parmak gitti.\n\n#türkevi #anne #mizah #parmakindir #secvekurtul",
+      "first_comment": "Kaç parmağın kaldı? Sayını yaz, kardeşini etiketle 👇",
+      "published": false
+    },
+    {
+      "video": "kib_1.mp4",
+      "cover": "kib_1.jpg",
+      "caption": "1 kibrit oynat, eşitlik düzelsin 🔥\n3 soru: kolay, orta, zor. Üçüncüde işarete iyi bak.\n\n#kibrit #zekasorusu #bulmaca #secvekurtul",
+      "first_comment": "Kaçını çözdün: 0, 1, 2, 3? Başka çözüm bulan da yazsın 👇",
+      "published": false
+    },
+    {
+      "video": "harita_dogum_gunu_ikizin.mp4",
+      "cover": "harita_dogum_gunu_ikizin.jpg",
+      "caption": "Seninle aynı gün doğan şehrinde kaç kişi var? 🎂\nDoğum gününü yaz, ikizini yorumlarda bul.\n\nAynı gün ve ay, ortalama. Nüfus: TÜİK 2025. Harita: © OpenStreetMap\n#doğumgünü #81il #ikiz #secvekurtul",
+      "first_comment": "Doğum gününü yaz (gün ve ay yeter). Aynısını gören beğensin, ikizini bulsun 🎂",
+      "published": false
+    },
+    {
+      "video": "mah_misafir_kalkmadi.mp4",
+      "cover": "mah_misafir_kalkmadi.jpg",
+      "caption": "Hâkim sensin ⚖️ Dava 4: Misafir kalkmadı\nMisafir 20.00'de geldi, saat 02.00 ☕\n\n🅰️ Ev sahibi haklı\n🅱️ Misafir haklı\n\n#misafir #mizah #kanka #secvekurtul",
+      "first_comment": "Kararını yaz: A mı, B mi? Bir de cezayı sen ver 👇",
+      "published": false
+    },
+    {
+      "video": "ya_anneler.mp4",
+      "cover": "ya_anneler.jpg",
+      "caption": "Anneler greve çıksa ne olurdu? 🧦\nÇoraplar bir daha bulunamazdı.\nSizin evde ilk ne biter?\n\nKurgudur. #anne #türkannesi #mizah #secvekurtul",
+      "first_comment": "Evde ilk ne biter? Anneni etiketle ❤️",
+      "published": false
+    },
+    {
+      "video": "harita_ayni_hiza.mp4",
+      "cover": "harita_ayni_hiza.jpg",
+      "caption": "Hatay ile Las Vegas aynı hizada 😳\nŞehrinden dümdüz gitsen hangi dünya şehrine çıkarsın?\n81 ilin listesi sonda, durdur ve bul.\n\nAynı enlem, en fazla 34 km farkla. Harita: © OpenStreetMap, Natural Earth\n#81il #dünya #harita #secvekurtul",
+      "first_comment": "Şehrinin eşini yaz 👇 Bileti alan var mı?",
+      "published": false
+    },
+    {
+      "video": "mah_bes_yuz_lira.mp4",
+      "cover": "mah_bes_yuz_lira.jpg",
+      "caption": "Hâkim sensin ⚖️ Dava 5: 500 lira\n500 lira aldı, 3 ay oldu 💸\n\n🅰️ Burak haklı\n🅱️ Can haklı\n\n#borç #mizah #kanka #secvekurtul",
+      "first_comment": "Kararını yaz: A mı, B mi? Bir de cezayı sen ver 👇",
+      "published": false
+    },
+    {
+      "video": "par_gece_kusu.mp4",
+      "cover": "par_gece_kusu.jpg",
+      "caption": "5 parmağını kaldır, yaptıysan indir 🦉\nTelefon yüzüne kaç kere düştü?\n\n#gece #uykusuz #mizah #parmakindir #secvekurtul",
+      "first_comment": "Kaç parmağın kaldı? Saat kaçta izliyorsun, onu da yaz 👇",
+      "published": false
+    },
+    {
+      "video": "zih_kacis_zombi.mp4",
+      "cover": "zih_kacis_zombi.jpg",
+      "caption": "Zombi evde, ışığı yanan bir odaya saklan 🧟\nAdımlarını say, çapraz gitme. Seni bulacağım.\n\n#zombi #kaçış #akıloyunu #secvekurtul",
+      "first_comment": "Kaçabildin mi? Hangi odadan başladın? 👇",
+      "published": false
+    },
+    {
+      "video": "haf_sayi.mp4",
+      "cover": "haf_sayi.jpg",
+      "caption": "Sayıya bak, aklında tut, söyle 🧠\n4 seviye var, her seferinde biri artıyor.\n\n#hafıza #hafızatesti #zeka #secvekurtul",
+      "first_comment": "Kaçıncı seviyede kaldın? 8 rakamı tutan var mı? 👇",
+      "published": false
+    },
+    {
+      "video": "mah_dizinin_katili.mp4",
+      "cover": "mah_dizinin_katili.jpg",
+      "caption": "Hâkim sensin ⚖️ Dava 6: Dizinin katili\nDizideki katili ağzından kaçırdı 📺\n\n🅰️ Derya haklı\n🅱️ Kerem haklı\n\n#dizi #mizah #kanka #secvekurtul",
+      "first_comment": "Kararını yaz: A mı, B mi? Bir de cezayı sen ver 👇",
+      "published": false
+    },
+    {
+      "video": "tan_yakin_manav.mp4",
+      "cover": "tan_yakin_manav.jpg",
+      "caption": "Çok yakından bakıyorsun, bu ne? 🔍\n6 soru, kaçını bileceksin?\n\n#meyve #bulmaca #dikkattesti #secvekurtul",
+      "first_comment": "6'da kaç bildin? Hangisinde takıldın? 👇",
+      "published": false
+    },
+    {
+      "video": "harita_deniz_yukselirse.mp4",
+      "cover": "harita_deniz_yukselirse.jpg",
+      "caption": "Dünyadaki bütün buzullar erise hangi şehir kalır? 🌊\nDeniz yaklaşık 70 metre yükseliyor, 20 şehrin merkezi su altında.\nYa hiç durmasa? Son kalanı tahmin et.\n\nRakım: GeoNames, yaklaşık. Buzul: USGS. Harita: © OpenStreetMap\n#deniz #buzul #81il #secvekurtul",
+      "first_comment": "Şehrin kaçıncı sırada battı? Yaz 👇",
+      "published": false
+    },
+    {
+      "video": "belge_karne.mp4",
+      "cover": "belge_karne.jpg",
+      "caption": "Bu karneyi kankana gönder 🎒\nVaktinde gelme: 1. Dedikodu: 5 üzerinden 10.\n\n#karne #karnegünü #kanka #secvekurtul",
+      "first_comment": "Kankanın vaktinde gelme notu kaç? Etiketle.",
+      "date": "2027-01-22",
+      "published": false
+    },
+    {
+      "video": "dedem_gruba_katildi.mp4",
+      "cover": "dedem_gruba_katildi.jpg",
+      "caption": "Altı yıl önce ölen deden aile grubuna katıldı ve yazıyor 📱\n🅰️ Cevap ver\n🅱️ Gruptan at\nSen ne yapardın?\n\n#korku #gerilim #ailegrubu #secvekurtul",
+      "first_comment": "A: Cevap ver, B: Gruptan at. Aile grubundan birini etiketle 👀",
+      "published": false
+    },
+    {
+      "video": "zih_danimarka.mp4",
+      "cover": "zih_danimarka.jpg",
+      "caption": "1 ile 10 arası bir sayı tut, adımları izle 👁️\nSonunda düşündüğün ülkeyi ve hayvanı söyleyeceğim.\n\n#sihir #zeka #akıloyunu #secvekurtul",
+      "first_comment": "Bildim mi? Senin aklına ne geldi? 👇",
+      "published": false
+    },
+    {
+      "video": "ya_kopya.mp4",
+      "cover": "ya_kopya.jpg",
+      "caption": "Sınavda kopya serbest olsa ne olurdu? 📝\nHerkes aynı sıraya oturdu, kimse çalışmamış.\nSen kimin yanına otururdun?\n\nKurgudur. #sınav #okul #mizah #secvekurtul",
+      "first_comment": "Kimin yanına otururdun? Etiketle, haberi olsun 😅",
+      "published": false
+    },
+    {
+      "video": "bey_sasirtmaca_1.mp4",
+      "cover": "bey_sasirtmaca_1.jpg",
+      "caption": "5 soru, hızlı cevap ver 🧠\nDüşünmeden cevaplayan yanıyor.\n\n#şaşırtmaca #bilmece #zeka #beyin #secvekurtul",
+      "first_comment": "5'te kaç yaptın? Hangisinde yandın? 👇",
+      "published": false
+    }
+  ]
+}
