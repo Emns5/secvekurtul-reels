@@ -1,0 +1,13 @@
+name: Saat denemesi 2
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+      timezone: "Europe/Istanbul"
+    - cron: "5-59/10 * * * *"
+
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.event.schedule }}"; TZ=Europe/Istanbul date
