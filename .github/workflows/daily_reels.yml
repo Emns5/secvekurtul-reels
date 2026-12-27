@@ -2,9 +2,9 @@ name: Günlük Reels
 
 on:
   schedule:
-    - cron: "35 7 * * *" # 07.35'te başlar, videoyu hazırlar, saat tam 08.00'de yayınlar
+    - cron: "35 18 * * *" # 18.35'te başlar, videoyu hazırlar, saat tam 19.00'da yayınlar
       timezone: "Europe/Istanbul"
-    - cron: "20 8 * * *" # yedek: ilki atlanırsa bu paylaşır, atlanmadıysa hiçbir şey yapmaz
+    - cron: "20 19 * * *" # yedek: ilki atlanırsa bu paylaşır, atlanmadıysa hiçbir şey yapmaz
       timezone: "Europe/Istanbul"
   workflow_dispatch:
     inputs:
@@ -42,5 +42,5 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GITHUB_TOKEN: ${{ github.token }}
-          PAYLASIM_SAATI: "08:00"
+          PAYLASIM_SAATI: "19:00"
           MOD: ${{ github.event_name == 'schedule' && 'zamanli' || inputs.mod }}
