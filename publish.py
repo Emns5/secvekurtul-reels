@@ -495,6 +495,11 @@ def calistir():
         deneme_kontrolu(videolar)
     videolar = oylari_say(videolar)
 
+    saat, dakika = map(int, PAYLASIM_SAATI.split(":"))
+    paylasim = simdi().replace(hour=saat, minute=dakika, second=0, microsecond=0)
+    if MOD == "zamanli" and paylasim - simdi() > timedelta(minutes=100):
+        return yaz(f"Saat daha erken, bugünün videosu {PAYLASIM_SAATI} için hazırlanacak.")
+
     atla = {}
     while len(atla) < 3:
         bugun = simdi().date().isoformat()
@@ -518,12 +523,9 @@ def calistir():
             if MOD == "deneme":
                 return yaz("DENEME BAŞARILI. Instagram videoyu aldı ve işledi, hiçbir şey yayınlanmadı.")
             kaydet(ad, "Hazır", container_id=konteyner)
-            if MOD == "zamanli":
-                saat, dakika = map(int, PAYLASIM_SAATI.split(":"))
-                kalan = (simdi().replace(hour=saat, minute=dakika, second=0, microsecond=0) - simdi()).total_seconds()
-                if kalan > 0:
-                    yaz(f"Video hazır, saat {PAYLASIM_SAATI} bekleniyor.")
-                    time.sleep(min(kalan, 3600))
+            if MOD == "zamanli" and simdi() < paylasim:
+                yaz(f"Video hazır, saat {PAYLASIM_SAATI} bekleniyor.")
+                time.sleep((paylasim - simdi()).total_seconds())
             medya = yayinla(konteyner)
         except VideoHatasi as e:
             atla[ad] = str(e)

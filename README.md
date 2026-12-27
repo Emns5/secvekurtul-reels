@@ -51,7 +51,11 @@ Kişi başı ilk oy sayılır, hesabın kendi yorumu sayılmaz, eşitlikte ilk o
 
 ## Saati değiştirmek
 
-`.github/workflows/daily_reels.yml` içinde üç yer. 21.00 için: `35 18` yerine `35 20`, `20 19` yerine `20 21`, `"19:00"` yerine `"21:00"`. `10 20` olan satır biten oylamayı sayar, o kalsın.
+`.github/workflows/daily_reels.yml` içinde üç yer. 21.00 için: `35 18` yerine `35 20`, `20 19` yerine `20 21`, `"19:00"` yerine `"21:00"`. `saat.yml`'ın sonundaki `1730` da paylaşımdan bir buçuk saat önce olmalı: `1930`.
+
+## Saat işi
+
+GitHub'ın zamanlayıcısı saatlerce gecikebildiği için saati `saat.yml` tutar: `bir-saat` ortamında 60 dakika bekler, sonraki çalışmasını kurar, akşamsa Günlük Reels'i başlatır. **Actions > Saat** içinde her zaman bir tane *Waiting* çalışma görünmeli. Yoksa **Run workflow** ile yeniden başlat. **Settings > Environments > bir-saat** içindeki *Wait timer* 60 kalmalı.
 
 ## Token
 
