@@ -58,7 +58,14 @@
         "except": [
           "Istanbul"
         ],
-        "video": "son_otobus_4_{son_otobus_3}_{oy}.mp4"
+        "video": "son_otobus_4_{son_otobus_3}_{oy}.mp4",
+        "parts": [
+          "so4_bas.ts",
+          "so4_{oy}.ts",
+          "so4_orta.ts",
+          "so4_son_{son_otobus_3}.ts"
+        ],
+        "audio": "so4_ses.m4a"
       },
       "caption": "Bu bölümü bir sesli, bir de sesini kapatıp izle 🔇\n🅰️ Dinle: Annen geri gelir.\n🅱️ Sesi kapat: Annene ne olduğunu hiç öğrenemezsin.\nSen kime inanıyorsun?\n\nKurgudur. #korku #gerilim #senaryo #secvekurtul",
       "first_comment": "A: Sese inan, B: Yazıya inan. Oylama {oylama_sonu}'de bitiyor.",

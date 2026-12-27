@@ -46,6 +46,7 @@ Her gün Türkiye saatiyle 19.00'da `queue.json`'daki sıradaki videoyu @secveku
 - `video`: `{oy}` yerine kazanan yazılır. Önceki bir bölümde çıkan seçenek de girebilir: `"bolum_4_{bolum_3}_{oy}.mp4"`.
 - `until`: isteğe bağlı bitiş saati. Yazmazsan oylama, gönderi çıktıktan sonraki gün 20.00'de biter. İlk yorumda `{oylama_sonu}` yazan yere bu tarih gelir.
 - `caption` her seçenek için ayrı olabilir: `{ "A": "...", "B": "..." }`.
+- `parts` ve `audio`: isteğe bağlı. Kazananın dosyası yüklü değilse sistem onu Releases'taki bu parçaları ekleyerek yapar. Parçalar aynı ayarla kodlanmış `.ts`, ses `.m4a` olmalı.
 
 Kişi başı ilk oy sayılır, hesabın kendi yorumu sayılmaz, eşitlikte ilk oyu alan kazanır. Hiç oy yoksa ya da kazananın dosyası yüklü değilse o akşam sıradaki video çıkar, bölüm ilk boş akşama kalır.
 

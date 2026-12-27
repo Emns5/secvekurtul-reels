@@ -11,6 +11,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
 from collections import Counter
@@ -23,6 +24,7 @@ import requests
 from cryptography.fernet import Fernet, InvalidToken
 
 SURUM = "v26.0"
+GITHUB_API = "https://api.github.com"
 TURKIYE = ZoneInfo("Europe/Istanbul")
 KUYRUK = Path("queue.json")
 TOKEN_DOSYASI = Path("token.enc")  # yenilenen token, şifreli
@@ -73,13 +75,16 @@ def yaz(metin):
     return metin
 
 
+def github_kimligi():
+    return {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"}
+
+
 def uyar(baslik, metin):
     """Repoda uyarı (Issue) açar, GitHub bunu e-posta olarak yollar."""
     metin = yaz(f"UYARI: {baslik}\n{metin}").split("\n", 1)[1]
     if not (ACTIONS and os.getenv("GITHUB_TOKEN")):
         return
-    adres = f"https://api.github.com/repos/{REPO}/issues"
-    kimlik = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"}
+    adres, kimlik = f"{GITHUB_API}/repos/{REPO}/issues", github_kimligi()
     try:
         acik = requests.get(adres, params={"state": "open", "per_page": 100}, headers=kimlik, timeout=30).json()
         if not any(i["title"] == baslik for i in acik):
@@ -348,10 +353,41 @@ def oylari_say(videolar):
     return videolar
 
 
-def oylu_dosya(v, kazanan, videolar):
+def oylu_ad(kalip, kazanan, videolar):
     """"bolum_4_{bolum_3}_{oy}.mp4" gibi bir kalıpta {oy} kazanan, {bolum_3} o bölümde çıkan seçenektir."""
     secilenler = {x["video"].removesuffix(".mp4"): x["choice"] for x in videolar if x.get("choice")}
-    return v["vote"]["video"].format(oy=kazanan, **secilenler)
+    return kalip.format(oy=kazanan, **secilenler)
+
+
+def parcadan_yap(dosya, parcalar, ses):
+    """Yüklenmemiş bir hâli Releases'taki parçaları ekleyerek yapar, sonucu Releases'a koyar. Olmazsa False."""
+    try:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "imageio-ffmpeg"], check=True)
+        import imageio_ffmpeg
+        with tempfile.TemporaryDirectory() as gecici:
+            klasor = Path(gecici)
+            for ad in [*parcalar, ses]:
+                y = requests.get(video_linki(ad), timeout=120)
+                y.raise_for_status()
+                (klasor / ad).write_bytes(y.content)
+            subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", "concat:" + "|".join(parcalar), "-i", ses,
+                            "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", dosya],
+                           cwd=klasor, check=True)
+            release = kuyruk_oku().get("release", "videolar")
+            y = requests.get(f"{GITHUB_API}/repos/{REPO}/releases/tags/{release}", headers=github_kimligi(), timeout=60)
+            y.raise_for_status()
+            requests.post(y.json()["upload_url"].split("{")[0], params={"name": dosya}, timeout=300,
+                          headers=github_kimligi() | {"Content-Type": "video/mp4"},
+                          data=(klasor / dosya).read_bytes()).raise_for_status()
+        yaz(f"{dosya} parçalardan yapıldı.")
+        for _ in range(6):  # GitHub'ın linki açması birkaç saniye sürebilir
+            if link_bak(video_linki(dosya)):
+                return True
+            time.sleep(10)
+        return False
+    except (requests.RequestException, subprocess.CalledProcessError, ImportError, OSError, KeyError) as e:
+        yaz(f"{dosya} parçalardan yapılamadı ({type(e).__name__}).")
+        return False
 
 
 def kazanani_koy(v, videolar):
@@ -363,11 +399,11 @@ def kazanani_koy(v, videolar):
         yaz(f"{v['video']} oy bekliyor, bugün başka video çıkacak.")
         return None
     try:
-        dosya = oylu_dosya(v, kazanan, videolar)
+        dosya, *parcalar = [oylu_ad(k, kazanan, videolar) for k in [v["vote"]["video"], *v["vote"].get("parts", [])]]
     except KeyError as e:
         yaz(f"{v['video']} bekliyor, önce {e} bölümü çıkmalı.")
         return None
-    if not link_bak(video_linki(dosya)):
+    if not link_bak(video_linki(dosya)) and not (parcalar and parcadan_yap(dosya, parcalar, v["vote"]["audio"])):
         uyar(f"Eksik video: {dosya}", f"Oylamayı {kazanan} kazandı ama bu dosya Releases'ta yok. Yükleyince ilk boş "
              "akşam kendiliğinden çıkar.")
         return None
@@ -474,11 +510,13 @@ def hesap_kontrolu():
 def deneme_kontrolu(videolar):
     bekleyen = [v for v in videolar if not v.get("published")]
     dosyalar = [v["video"] for v in bekleyen if not v.get("vote")]
-    for v in (v for v in bekleyen if v.get("vote") and v["vote"]["options"] != "iller"):
-        try:  # oylamalı bölümde iki hâl de hazır olmalı. Şehirli bölümün dosyası oylama bitince yüklenir.
-            dosyalar += [oylu_dosya(v, s, videolar) for s in v["vote"]["options"]]
-        except KeyError:
-            pass
+    for o in (v["vote"] for v in bekleyen if v.get("vote")):  # oylamalı bölümün bütün hâlleri hazır olmalı
+        haller = [il for il in ILLER if il not in o.get("except", ())] if o["options"] == "iller" else o["options"]
+        for kalip in [*o["parts"], o["audio"]] if o.get("parts") else [o["video"]]:
+            try:
+                dosyalar += dict.fromkeys(oylu_ad(kalip, s, videolar) for s in haller)
+            except KeyError:  # önceki bölümün seçimi belli olunca bakılır
+                pass
     linkler = [video_linki(d) for d in dosyalar] + [kapak_linki(v["cover"]) for v in bekleyen if v.get("cover")]
     eksik = [a for a in linkler if not link_bak(a)]
     yaz(f"Kuyrukta {len(bekleyen)} video var. " + (f"Bulunamayan {len(eksik)} dosya:\n" + "\n".join(eksik) if eksik
