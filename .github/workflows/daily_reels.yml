@@ -1,21 +1,23 @@
 name: Günlük Reels
 
 on:
+  # Her akşam 17.30'dan sonra saat.yml çalıştırır. Aşağıdakiler yedek: video o gün çıktıysa hiçbir şey yapmazlar.
   schedule:
-    - cron: "35 18 * * *" # 18.35'te başlar, videoyu hazırlar, saat tam 19.00'da yayınlar
+    - cron: "35 18 * * *" # videoyu hazırlar, saat tam 19.00'da yayınlar
       timezone: "Europe/Istanbul"
-    - cron: "20 19 * * *" # yedek: ilki atlanırsa bu paylaşır, atlanmadıysa hiçbir şey yapmaz
+    - cron: "20 19 * * *" # ilki atlanırsa bu paylaşır
       timezone: "Europe/Istanbul"
     - cron: "10 20 * * *" # 20.00'de biten oylamayı sayar
       timezone: "Europe/Istanbul"
   workflow_dispatch:
     inputs:
       mod:
-        description: "deneme: yayınlamadan her şeyi dener. paylas: sıradaki videoyu hemen yayınlar."
+        description: "deneme: yayınlamadan her şeyi dener. paylas: sıradaki videoyu hemen yayınlar. zamanli: saatini bekler."
         type: choice
         options:
           - deneme
           - paylas
+          - zamanli
         default: deneme
 
 permissions:
@@ -28,7 +30,7 @@ concurrency:
 jobs:
   paylas:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v7
 
