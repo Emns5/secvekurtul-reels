@@ -96,6 +96,19 @@ def uyar(baslik, metin):
         yaz("Uyarı açılamadı, yukarıdaki mesaja bak.")
 
 
+def uyariyi_kapat(baslik):
+    """Paylaşım düzelince eski uyarıyı kapatır. Açık kalırsa sonraki sorunda yeni e-posta gelmez."""
+    if not (ACTIONS and os.getenv("GITHUB_TOKEN")):
+        return
+    adres, kimlik = f"{GITHUB_API}/repos/{REPO}/issues", github_kimligi()
+    try:
+        for i in requests.get(adres, params={"state": "open", "per_page": 100}, headers=kimlik, timeout=30).json():
+            if i["title"] == baslik:
+                requests.patch(f"{adres}/{i['number']}", headers=kimlik, timeout=30, json={"state": "closed"})
+    except (requests.RequestException, ValueError, TypeError, KeyError):
+        yaz("Eski uyarı kapatılamadı.")
+
+
 # ------------------------------------------------------------ Instagram API
 
 def istek(yontem, yol, veri):
@@ -605,6 +618,7 @@ def calistir():
         videolar = kaydet(ad, "Paylaşıldı", published=True, published_at=an, by=MOD, choice=v.get("choice"),
                           media_id=medya, permalink=link, container_id=None)
         yaz(f"PAYLAŞILDI: {ad} {link or ''}")
+        uyariyi_kapat("Reels paylaşılamadı")
         if v.get("first_comment"):
             try:
                 api("POST", f"{medya}/comments", deneme=2, message=v["first_comment"].replace(
