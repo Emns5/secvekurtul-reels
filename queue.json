@@ -13,10 +13,11 @@
       "permalink": "https://www.instagram.com/reel/Dhf8RBHhSjW/"
     },
     {
-      "video": "taksici.mp4",
-      "cover": "taksici.jpg",
-      "caption": "Taksici seni görünce dondu: \"Ben sizi on dakika önce bıraktım.\" 🚕\n🅰️ Eve git\n🅱️ Başka yere sür\n\n#taksi #korku #gerilim #secvekurtul",
-      "first_comment": "A mı, B mi? Evden arayan kim sence?",
+      "video": "kayip_ucak_1.mp4",
+      "cover": "kayip_ucak_1.jpg",
+      "date": "2026-12-29",
+      "caption": "Yirmi yıl önce kaybolan uçak bu sabah indi. İlk inen baban ve artık seninle yaşıt ✈️\n🅰️ Koş, sarıl\n🅱️ Yaklaşma\nYoruma A ya da B yaz, 2. bölümde çoğunluğun dediği oluyor.\n\nKurgudur. #uçak #baba #gerilim #secvekurtul",
+      "first_comment": "A: Koş, sarıl. B: Yaklaşma. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
@@ -38,17 +39,35 @@
             "açmayalım"
           ]
         },
-        "video": "son_otobus_3_{oy}.mp4"
+        "video": "son_otobus_3_ozetli_{oy}.mp4"
       },
-      "caption": "49 il kaldı, sadece biri kurtulacak 🗺️\nMemleketini yaz, en çok yazılan ayakta kalsın.\nHemşehrini etiketle, şehrin düşmesin.\nİstanbul çoktan sustu, onu yazma.\n\nKurgudur. #zombi #81il #memleket #secvekurtul",
+      "caption": "49 il kaldı, sadece biri kurtulacak 🗺️\nMemleketini yaz, en çok yazılan ayakta kalsın.\nHemşehrini etiketle, şehrin düşmesin.\nİstanbul çoktan sustu, onu yazma.\nSon Otobüs, 3. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. #zombi #81il #memleket #secvekurtul",
       "first_comment": "Kişi başı bir şehir. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
-      "video": "dedem_gruba_katildi.mp4",
-      "cover": "dedem_gruba_katildi.jpg",
-      "caption": "Altı yıl önce ölen deden aile grubuna katıldı ve yazıyor 📱\n🅰️ Cevap ver\n🅱️ Gruptan at\nSen ne yapardın?\n\n#korku #gerilim #ailegrubu #secvekurtul",
-      "first_comment": "A: Cevap ver, B: Gruptan at. Aile grubundan birini etiketle 👀",
+      "video": "kayip_ucak_2.mp4",
+      "cover": "kayip_ucak_2.jpg",
+      "date": "2026-12-31",
+      "vote": {
+        "post": "kayip_ucak_1.mp4",
+        "options": {
+          "A": [
+            "koş",
+            "sarıl",
+            "koşsun",
+            "sarılsın"
+          ],
+          "B": [
+            "yaklaşma",
+            "yaklaşmam",
+            "yaklaşmasın"
+          ]
+        },
+        "video": "kayip_ucak_2_{oy}.mp4"
+      },
+      "caption": "Babanla geçen her 10 dakika senden bir yıl alıyor ⌚\n🅰️ Yanında kal\n🅱️ Uzaklaş\nKayıp Uçak, 2. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. #baba #ikilem #gerilim #secvekurtul",
+      "first_comment": "A: Yanında kal. B: Uzaklaş. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
@@ -61,24 +80,41 @@
         "except": [
           "Istanbul"
         ],
-        "video": "son_otobus_4_{son_otobus_3}_{oy}.mp4",
+        "video": "son_otobus_4_ozetli_{son_otobus_3}_{oy}.mp4",
         "parts": [
-          "so4_bas.ts",
+          "so4o_bas.ts",
           "so4_{oy}.ts",
           "so4_orta.ts",
           "so4_son_{son_otobus_3}.ts"
         ],
-        "audio": "so4_ses.m4a"
+        "audio": "so4o_ses.m4a"
       },
-      "caption": "Bu bölümü bir sesli, bir de sesini kapatıp izle 🔇\n🅰️ Dinle: Annen geri gelir.\n🅱️ Sesi kapat: Annene ne olduğunu hiç öğrenemezsin.\nSen kime inanıyorsun?\n\nKurgudur. #korku #gerilim #senaryo #secvekurtul",
+      "caption": "Bu bölümü bir sesli, bir de sesini kapatıp izle 🔇\n🅰️ Dinle: Annen geri gelir.\n🅱️ Sesi kapat: Annene ne olduğunu hiç öğrenemezsin.\nSen kime inanıyorsun?\nSon Otobüs, 4. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. #korku #gerilim #senaryo #secvekurtul",
       "first_comment": "A: Sese inan, B: Yazıya inan. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
-      "video": "kalan_gun.mp4",
-      "cover": "kalan_gun.jpg",
-      "caption": "Herkesin başının üstünde kalan gün sayısı var. Annenin üstünde 1 yazıyor 💔\n🅰️ Ona söyle\n🅱️ Söyleme\n\n#anne #ikilem #senaryo #secvekurtul",
-      "first_comment": "A: Söyle, B: Söyleme. Nedenini de yaz.",
+      "video": "kayip_ucak_3.mp4",
+      "cover": "kayip_ucak_3.jpg",
+      "date": "2027-01-02",
+      "vote": {
+        "post": "kayip_ucak_2.mp4",
+        "options": {
+          "A": [
+            "yanında kal",
+            "kal",
+            "kalsın"
+          ],
+          "B": [
+            "uzaklaş",
+            "uzaklaşırım",
+            "uzaklaşsın"
+          ]
+        },
+        "video": "kayip_ucak_3_{oy}.mp4"
+      },
+      "caption": "Koltuklar dolarsa yılların geri dönecek. Baban kalabilir, yerine biri binerse 💺\n🅰️ Yerine sen bin\n🅱️ Babanı bindir\nKayıp Uçak, 3. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. #uçak #baba #ikilem #secvekurtul",
+      "first_comment": "A: Sen bin. B: Babanı bindir. Oylama {oylama_sonu}'de bitiyor. Final ertesi akşam 19.00'da.",
       "published": false
     },
     {
@@ -99,17 +135,39 @@
             "yazıya inan"
           ]
         },
-        "video": "son_otobus_5_{son_otobus_4}_{oy}.mp4"
+        "video": "son_otobus_5_ozetli_{son_otobus_4}_{oy}.mp4"
       },
-      "caption": "Bu gece 00.00'da telefonun çalacak. Arayan annense dikkat et 📱\n🅰️ Hattı kapat: Türkiye uyanır, annenin sesi silinir.\n🅱️ Kapatma: Annen her gece arar, Türkiye uyanmaz.\n1. bölümü bir daha izle, ipucu oradaydı.\n\nKurgudur. #korku #gerilim #senaryo #secvekurtul",
+      "caption": "Bu gece 00.00'da telefonun çalacak. Arayan annense dikkat et 📱\n🅰️ Hattı kapat: Türkiye uyanır, annenin sesi silinir.\n🅱️ Kapatma: Annen her gece arar, Türkiye uyanmaz.\n1. bölümü bir daha izle, ipucu oradaydı.\nSon Otobüs, 5. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. #korku #gerilim #senaryo #secvekurtul",
       "first_comment": "A: Kapat, B: Kapatma. Oylama {oylama_sonu}'de bitiyor, final ertesi akşam 19.00'da.",
       "published": false
     },
     {
-      "video": "yoklama_31.mp4",
-      "cover": "yoklama_31.jpg",
-      "caption": "Listede 30 isim var, sınıfta 31 kişi. Adı okunmayan sensin 🏫\n🅰️ El kaldır\n🅱️ Ses çıkarma\n\n#okul #korku #gerilim #secvekurtul",
-      "first_comment": "A mı, B mi? Sıra arkadaşını etiketle.",
+      "video": "kayip_ucak_final.mp4",
+      "cover": "kayip_ucak_final.jpg",
+      "date": "2027-01-04",
+      "vote": {
+        "post": "kayip_ucak_3.mp4",
+        "options": {
+          "A": [
+            "sen bin",
+            "bin",
+            "ben binerim",
+            "binerim"
+          ],
+          "B": [
+            "babanı bindir",
+            "bindir",
+            "babanı",
+            "babam binsin"
+          ]
+        },
+        "video": "kayip_ucak_final_{oy}.mp4"
+      },
+      "caption": {
+        "A": "Yirmi yıl bekleyen bu sefer oydu ❤️\nSeni hep bekleyen birini etiketle.\nKayıp Uçak, final. Baştan izlemek için profile bak.\n\nKurgudur. #baba #uçak #final #secvekurtul",
+        "B": "Saat hâlâ geriye sayıyor ⌚\nYirmi yıl sonra uçak yine inecek, bu videoyu unutma.\nKayıp Uçak, final. Baştan izlemek için profile bak.\n\nKurgudur. #uçak #baba #final #secvekurtul"
+      },
+      "first_comment": "Sence doğru karar mıydı? Sıradaki hikâye ne olsun, yaz 👇",
       "published": false
     },
     {
@@ -129,132 +187,149 @@
             "kapatmasın"
           ]
         },
-        "video": "son_otobus_final_{son_otobus_4}_{oy}.mp4"
+        "video": "son_otobus_final_ozetli_{son_otobus_4}_{oy}.mp4"
       },
       "caption": {
-        "A": "Sana \"eşek sıpası\" diyen tek kişiyi etiketle ❤️\nSıradaki hikâyeyi sen seç:\n🅰️ Boğaz bir gecede kurudu, dibinde bir kapı var.\n🅱️ 85 milyon kişi aynı gece aynı rüyayı gördü.\n\nKurgudur. #final #anne #senaryo #secvekurtul",
-        "B": "Bu gece telefonun çalarsa açma 📵\nSıradaki hikâyeyi sen seç:\n🅰️ Boğaz bir gecede kurudu, dibinde bir kapı var.\n🅱️ 85 milyon kişi aynı gece aynı rüyayı gördü.\n\nKurgudur. #final #korku #senaryo #secvekurtul"
+        "A": "Sana \"eşek sıpası\" diyen tek kişiyi etiketle ❤️\nSıradaki hikâyeyi sen seç:\n🅰️ Boğaz bir gecede kurudu, dibinde bir kapı var.\n🅱️ 85 milyon kişi aynı gece aynı rüyayı gördü.\nSon Otobüs, final. Baştan izlemek için profile bak.\n\nKurgudur. #final #anne #senaryo #secvekurtul",
+        "B": "Bu gece telefonun çalarsa açma 📵\nSıradaki hikâyeyi sen seç:\n🅰️ Boğaz bir gecede kurudu, dibinde bir kapı var.\n🅱️ 85 milyon kişi aynı gece aynı rüyayı gördü.\nSon Otobüs, final. Baştan izlemek için profile bak.\n\nKurgudur. #final #korku #senaryo #secvekurtul"
       },
       "first_comment": "A: Boğaz, B: Rüya. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
-      "video": "altinci_kat.mp4",
-      "cover": "altinci_kat.jpg",
-      "caption": "Binan 5 katlı, asansör 6. katta durdu 🛗\n🅰️ İn\n🅱️ Asansörde kal\n\n#asansör #korku #gerilim #secvekurtul",
-      "first_comment": "5 saniyen var, A mı B mi?",
+      "video": "alt_kat_1.mp4",
+      "cover": "alt_kat_1.jpg",
+      "caption": "Alt kat yazdı: \"Tepemde kim koşuyor?\" Ama evde kimse yok 📱\n🅰️ Polisi ara\n🅱️ Kapıcıyı ara\nYoruma A ya da B yaz, 2. bölümde çoğunluğun dediği oluyor.\n\nKurgudur. #gerilim #mesaj #komşu #secvekurtul",
+      "first_comment": "A: Polisi ara. B: Kapıcıyı ara. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
-      "video": "mesajlar_annene.mp4",
-      "cover": "mesajlar_annene.jpg",
-      "caption": "Birini seçmek zorundasın 😬\n🅰️ Bir yıl telefon yok, internet yok\n🅱️ Bütün mesajların annene gidiyor\n\n#ikilem #anne #mizah #secvekurtul",
-      "first_comment": "B yazacak bir kişi bile çıkar mı?",
+      "video": "alt_kat_2.mp4",
+      "cover": "alt_kat_2.jpg",
+      "vote": {
+        "post": "alt_kat_1.mp4",
+        "options": {
+          "A": [
+            "polisi ara",
+            "polis",
+            "polisi"
+          ],
+          "B": [
+            "kapıcıyı ara",
+            "kapıcı",
+            "kapıcıyı"
+          ]
+        },
+        "video": "alt_kat_2_{oy}.mp4"
+      },
+      "caption": "Gece yarısı yedek anahtarın yerini sorsalar söyler misin? 🔑\n🅰️ Yerini söyle\n🅱️ Söyleme\nAlt Kat, 2. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. #gerilim #mesaj #ikilem #secvekurtul",
+      "first_comment": "A: Yerini söyle. B: Söyleme. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
-      "video": "sakin_acma.mp4",
-      "cover": "sakin_acma.jpg",
-      "caption": "Rehberinde \"Sakın Açma\" diye biri var. Kaydeden sensin ama hatırlamıyorsun 📵\n🅰️ Aç\n🅱️ Açma\n\n#telefon #korku #gerilim #secvekurtul",
-      "first_comment": "Sence bu kaçıncı açışın?",
+      "video": "alt_kat_3.mp4",
+      "cover": "alt_kat_3.jpg",
+      "vote": {
+        "post": "alt_kat_2.mp4",
+        "options": {
+          "A": [
+            "yerini söyle",
+            "söyle",
+            "söylesin"
+          ],
+          "B": [
+            "söyleme",
+            "söylemem",
+            "söylemesin"
+          ]
+        },
+        "video": "alt_kat_3_{oy}.mp4"
+      },
+      "caption": "Nermin Teyze üç gündür hastanede. O zaman sana kim yazıyor? 😳\n🅰️ Kapıcıyı uyar\n🅱️ Kimseye yazma\nAlt Kat, 3. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. #gerilim #mesaj #ikilem #secvekurtul",
+      "first_comment": "A: Kapıcıyı uyar. B: Kimseye yazma. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
-      "video": "10_milyon.mp4",
-      "cover": "10_milyon.jpg",
-      "caption": "10 milyon TL senin. Ama harcarsan bir kişi seni sonsuza kadar unutacak 💸\n🅰️ Harca\n🅱️ Geri gönder\n\n#ikilem #para #senaryo #secvekurtul",
-      "first_comment": "Kimin unutacağını sen seçemiyorsun. Yine de harcar mıydın?",
+      "video": "alt_kat_final.mp4",
+      "cover": "alt_kat_final.jpg",
+      "vote": {
+        "post": "alt_kat_3.mp4",
+        "options": {
+          "A": [
+            "kapıcıyı uyar",
+            "uyar",
+            "kapıcıyı",
+            "kapıcı"
+          ],
+          "B": [
+            "kimseye yazma",
+            "yazma",
+            "yazmam"
+          ]
+        },
+        "video": "alt_kat_final_{oy}.mp4"
+      },
+      "caption": {
+        "A": "Evde olmadığını kime yazdığına dikkat et 🔑\nHırsızı kaçıncı bölümde anladın?\nAlt Kat, final. Baştan izlemek için profile bak.\n\nKurgudur. #gerilim #mesaj #final #secvekurtul",
+        "B": "İki telefon, tek kişi 🚨\nHırsızı kaçıncı bölümde anladın?\nAlt Kat, final. Baştan izlemek için profile bak.\n\nKurgudur. #gerilim #mesaj #final #secvekurtul"
+      },
+      "first_comment": "Hırsızı kaçıncı bölümde anladın?",
       "published": false
     },
     {
-      "video": "kapidaki_sensin.mp4",
-      "cover": "kapidaki_sensin.jpg",
-      "caption": "Gece üç. Kapıyı çalan sensin. İçeriden annen sesleniyor 🚪\n🅰️ Kapıyı aç\n🅱️ Annene git\n\n#korku #gerilim #senaryo #secvekurtul",
-      "first_comment": "Hangisine güvenirsin?",
+      "video": "misafir_1.mp4",
+      "cover": "misafir_1.jpg",
+      "caption": "Gece 03.12. Akıllı evin yazdı: \"Evde iki kişi var.\" Sen tek yaşıyorsun 🔴\n🅰️ Kapını kilitle\n🅱️ Uyuyor gibi yap\n\nKurgudur. #gerilim #korku #akıllıev #secvekurtul",
+      "first_comment": "A: Kapını kilitle. B: Uyuyor gibi yap. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
-      "video": "navigasyon.mp4",
-      "cover": "navigasyon.jpg",
-      "caption": "Gece yalnızsın, navigasyon konuştu: \"Eve gitme.\" 🚗\n🅰️ Eve git\n🅱️ Karakola sür\n\n#korku #gerilim #araba #secvekurtul",
-      "first_comment": "Navigasyon neyi biliyor sence?",
+      "video": "misafir_2.mp4",
+      "cover": "misafir_2.jpg",
+      "vote": {
+        "post": "misafir_1.mp4",
+        "options": {
+          "A": [
+            "kapını kilitle",
+            "kilitle",
+            "kapıyı kilitle"
+          ],
+          "B": [
+            "uyuyor gibi yap",
+            "uyuyor",
+            "uyu"
+          ]
+        },
+        "video": "misafir_2_{oy}.mp4"
+      },
+      "caption": "Eve misafir koduyla girmiş. Polis 6 dakika uzakta 🔴\n🅰️ Alarmı çal, kaçsın\n🅱️ Sessiz kal, yakalansın\nMisafir, 2. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. #gerilim #korku #akıllıev #secvekurtul",
+      "first_comment": "A: Alarmı çal. B: Sessiz kal. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
-      "video": "100_tl_ile_hayatta_kal.mp4",
-      "cover": "100_tl_ile_hayatta_kal.jpg",
-      "caption": "100 TL'n var, zombiler kapıda 🧟\nSepetini yaz, toplamı aşma.\nArkadaşını alan çıkacak mı?\n\n#zombi #hayattakal #secvekurtul",
-      "first_comment": "Balta 50, motosiklet 70, köpek 40, konserve 20, fener 10, arkadaşın bedava. Sepetin ne?",
-      "published": false
-    },
-    {
-      "video": "dorduncu_cihaz.mp4",
-      "cover": "dorduncu_cihaz.jpg",
-      "caption": "Evde yalnızsın ama modeme 4 cihaz bağlı. Dördüncünün adı: Yatağın Altı 📶\n🅰️ Eğil, bak\n🅱️ Evden çık\n\n#korku #wifi #gerilim #secvekurtul",
-      "first_comment": "Sen de modemine bir bak, kaç cihaz bağlı 👀",
-      "published": false
-    },
-    {
-      "video": "cocuklugun_evi.mp4",
-      "cover": "cocuklugun_evi.jpg",
-      "caption": "Gözünü açtın, çocukluğunun evindesin. Sofrada artık olmayanlar bile var 🥹\n🅰️ Kal, ama bugün kimse seni hatırlamasın\n🅱️ Dön, ama o sofraya bir daha oturama\n\n#çocukluk #aile #ikilem #secvekurtul",
-      "first_comment": "O sofrada en çok kimi görmek isterdin?",
-      "published": false
-    },
-    {
-      "video": "karsi_daire.mp4",
-      "cover": "karsi_daire.jpg",
-      "caption": "On yıldır boş olan karşı dairede ışık yandı. Penceredeki çocuk bir kâğıt tutuyor 🪟\n🅰️ Bak\n🅱️ Bakma\n\n#korku #gerilim #senaryo #secvekurtul",
-      "first_comment": "Nefesini kaç saniye tuttun?",
-      "published": false
-    },
-    {
-      "video": "tek_mesaj.mp4",
-      "cover": "tek_mesaj.jpg",
-      "caption": "On dakika sonra bütün telefonlar susacak 📱\nTek kişi, üç kelime. Kime, ne yazardın?\n\n#sonmesaj #senaryo #duygusal #secvekurtul",
-      "first_comment": "Üç kelimeni yaz, o kişiyi etiketle.",
-      "published": false
-    },
-    {
-      "video": "yarinki_fotograf.mp4",
-      "cover": "yarinki_fotograf.jpg",
-      "caption": "Galerinde uyurken çekilmiş bir fotoğrafın var. Tarihi: yarın 📸\n🅰️ Evde kal\n🅱️ Kaç\n\n#korku #gerilim #senaryo #secvekurtul",
-      "first_comment": "O yatak kimin sence?",
-      "published": false
-    },
-    {
-      "video": "uc_arkadas.mp4",
-      "cover": "uc_arkadas.jpg",
-      "caption": "Aklından üç arkadaşını tut, sonra sırayla etiketle 🧟\n1 seni kurtaracak\n2 seni bırakıp kaçacak\n3 çoktan ısırıldı\n\n#arkadaş #zombi #etiketle #secvekurtul",
-      "first_comment": "Sırayı değiştirmek yok 😅",
-      "published": false
-    },
-    {
-      "video": "karanlik_ucus.mp4",
-      "cover": "karanlik_ucus.jpg",
-      "caption": "Türkiye karardı, 20 dakikalık yakıtın var ✈️\n🅰️ Ankara: pist ışıl ışıl, üstünde kıpırdamadan duran yüzlerce insan\n🅱️ Tuz Gölü: zifiri karanlık, yerde bir şey hareket ediyor\n\nKurgudur. #uçak #korku #secvekurtul",
-      "first_comment": "Nereye inerdin?",
-      "published": false
-    },
-    {
-      "video": "yalan_yok.mp4",
-      "cover": "yalan_yok.jpg",
-      "caption": "Yarın 24 saat kimse yalan söyleyemeyecek ve tek soru hakkın var 🤐\nKime, ne sorardın?\n\n#yalan #itiraf #mizah #secvekurtul",
-      "first_comment": "Soruyu yaz, kime soracağını etiketle 👀",
-      "published": false
-    },
-    {
-      "video": "gunes_dogmadi.mp4",
-      "cover": "gunes_dogmadi.jpg",
-      "caption": "Öğlen 12, güneş doğmadı. 80 il karanlık, ışık sadece Iğdır'da 🌑\n🅰️ Işığa git\n🅱️ Karanlıkta kal\n\nKurgudur. Harita: © OpenStreetMap\n#81il #korku #senaryo #secvekurtul",
-      "first_comment": "Iğdırlılar orada mısınız? 😅",
-      "published": false
-    },
-    {
-      "video": "tek_bir_gun.mp4",
-      "cover": "tek_bir_gun.jpg",
-      "caption": "Hayatından bir günü yeniden yaşama hakkın var 🗓️\nHiçbir şeyi değiştiremezsin, sadece orada olursun.\nHangi günü seçerdin?\n\n#anı #yılbaşı #senaryo #secvekurtul",
-      "first_comment": "Günü yaz, nedenini istersen sakla.",
+      "video": "misafir_final.mp4",
+      "cover": "misafir_final.jpg",
+      "vote": {
+        "post": "misafir_2.mp4",
+        "options": {
+          "A": [
+            "alarmı çal",
+            "alarm",
+            "çal"
+          ],
+          "B": [
+            "sessiz kal",
+            "sessiz",
+            "sus"
+          ]
+        },
+        "video": "misafir_final_{oy}.mp4"
+      },
+      "caption": {
+        "A": "Kapı kodunu ya da yedek anahtarını en son kime verdin? 🔑\nMisafir, final. Baştan izlemek için profile bak.\n\nKurgudur. #gerilim #final #akıllıev #secvekurtul",
+        "B": "21 gece uyarmış, bildirimleri kapalıymış 📱\nTelefonunda okumadığın kaç bildirim var?\nMisafir, final. Baştan izlemek için profile bak.\n\nKurgudur. #gerilim #final #akıllıev #secvekurtul"
+      },
+      "first_comment": "Kapı kodunu ya da yedek anahtarını en son kime verdin?",
       "published": false
     }
   ]
