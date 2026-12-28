@@ -115,6 +115,9 @@ def istek(yontem, yol, veri):
     if kod == 190:
         raise Dur("Token geçersiz ya da süresi dolmuş. Meta panelinden yeni token al, Settings > Secrets and "
                   f"variables > Actions > IG_ACCESS_TOKEN içine yapıştır. Ayrıntı: {metin}")
+    if alt == 5258005 or "access blocked" in str(hata.get("message")).lower():
+        raise Dur("Meta geliştirici hesabını kilitlemiş, onay istiyor. developers.facebook.com'u aç, giriş yap, hesabını "
+                  f"onayla. Token'ı değiştirmen gerekmez, robot kendiliğinden devam eder. Ayrıntı: {metin}")
     if kod in (3, 10) or kod in range(200, 300):
         raise Dur(f"Token'da paylaşım izni (content_publish) yok. Ayrıntı: {metin}")
     if alt == 33:
@@ -491,6 +494,24 @@ def yayinla(konteyner):
     raise VideoHatasi(f"Instagram yayına almadı: {hata}")
 
 
+def elle_paylasilan(v, videolar, paylasim):
+    """Robot çalışamadığında video elle atılmış olabilir. O gönderiyi döndürür ki aynı video iki kez çıkmasın.
+    Yazısının ilk satırı aynıysa odur. Robot geç kaldıysa o akşam elle atılan video da sıradaki video sayılır."""
+    def ilk_satir(yazi):
+        return duz((yazi or "").strip().split("\n")[0])
+    bilinen = {x.get("media_id") for x in videolar}
+    gec_kaldi = MOD == "zamanli" and simdi() > paylasim + timedelta(minutes=15)
+    for g in api("GET", f"{IG_ID}/media", fields="id,permalink,timestamp,caption,media_type", limit=10).get("data", []):
+        if g["id"] in bilinen:
+            continue
+        g["an"] = datetime.strptime(g["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(TURKIYE)
+        if ilk_satir(v.get("caption")) and ilk_satir(g.get("caption")) == ilk_satir(v["caption"]):
+            return g
+        if gec_kaldi and g.get("media_type") == "VIDEO" and g["an"] > paylasim - timedelta(hours=1):
+            return g
+    return None
+
+
 # ------------------------------------------------------------ ana akış
 
 def hesap_kontrolu():
@@ -541,7 +562,7 @@ def calistir():
     atla = {}
     while len(atla) < 3:
         bugun = simdi().date().isoformat()
-        if MOD == "zamanli" and any(v.get("by") == "zamanli" and v["published_at"].startswith(bugun)
+        if MOD == "zamanli" and any(v.get("by") in ("zamanli", "elle") and v["published_at"].startswith(bugun)
                                     for v in videolar if v.get("published_at")):
             return yaz("Bugünün videosu zaten paylaşılmış.")
         v = siradaki(videolar, atla)
@@ -555,6 +576,12 @@ def calistir():
             an = datetime.strptime(g["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(TURKIYE).isoformat()
             videolar = kaydet(ad, "Paylaşılmıştı", published=True, published_at=an, by=MOD, choice=v.get("choice"),
                               media_id=g["id"], permalink=g.get("permalink"), container_id=None)
+            continue
+        g = elle_paylasilan(v, videolar, paylasim) if MOD != "deneme" else None
+        if g:
+            yaz(f"{ad} elle paylaşılmış: {g['permalink']}")
+            videolar = kaydet(ad, "Elle paylaşılmış", published=True, published_at=g["an"].isoformat(), by="elle",
+                              choice=v.get("choice"), media_id=g["id"], permalink=g["permalink"], container_id=None)
             continue
         try:
             konteyner = hazirla(v)
