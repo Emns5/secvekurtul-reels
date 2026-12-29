@@ -562,15 +562,18 @@ def calistir():
         raise Dur("Secrets eksik. Adları birebir IG_ACCESS_TOKEN ve IG_USER_ID olmalı.")
     token_hazirla()
     hesap_kontrolu()
-    videolar = kuyruk_oku()["videos"]
+    kuyruk = kuyruk_oku()
+    videolar = kuyruk["videos"]
+    # queue.json'daki "times" tek bir günün saatini değiştirir ("2026-12-29": "18:00"). En erken 18:00 olmalı.
+    cikis_saati = kuyruk.get("times", {}).get(simdi().date().isoformat(), PAYLASIM_SAATI)
     if MOD == "deneme":
         deneme_kontrolu(videolar)
     videolar = oylari_say(videolar)
 
-    saat, dakika = map(int, PAYLASIM_SAATI.split(":"))
+    saat, dakika = map(int, cikis_saati.split(":"))
     paylasim = simdi().replace(hour=saat, minute=dakika, second=0, microsecond=0)
     if MOD == "zamanli" and paylasim - simdi() > timedelta(minutes=100):
-        return yaz(f"Saat daha erken, bugünün videosu {PAYLASIM_SAATI} için hazırlanacak.")
+        return yaz(f"Saat daha erken, bugünün videosu {cikis_saati} için hazırlanacak.")
 
     atla = {}
     while len(atla) < 3:
@@ -602,7 +605,7 @@ def calistir():
                 return yaz("DENEME BAŞARILI. Instagram videoyu aldı ve işledi, hiçbir şey yayınlanmadı.")
             kaydet(ad, "Hazır", container_id=konteyner)
             if MOD == "zamanli" and simdi() < paylasim:
-                yaz(f"Video hazır, saat {PAYLASIM_SAATI} bekleniyor.")
+                yaz(f"Video hazır, saat {cikis_saati} bekleniyor.")
                 time.sleep((paylasim - simdi()).total_seconds())
             medya = yayinla(konteyner)
         except VideoHatasi as e:

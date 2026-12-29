@@ -1,5 +1,8 @@
 {
   "release": "videolar",
+  "times": {
+    "2026-12-29": "18:00"
+  },
   "videos": [
     {
       "video": "harita_zombi_istanbuldan.mp4",
