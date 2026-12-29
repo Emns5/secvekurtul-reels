@@ -46,7 +46,11 @@
             "açmayalım"
           ]
         },
-        "video": "son_otobus_3_ozetli_{oy}.mp4"
+        "video": "son_otobus_3_ozetli_{oy}.mp4",
+        "winner": "B",
+        "count": {
+          "B": 1
+        }
       },
       "caption": "49 il kaldı, sadece biri kurtulacak 🗺️\nMemleketini yaz, en çok yazılan ayakta kalsın.\nHemşehrini etiketle, şehrin düşmesin.\nİstanbul çoktan sustu, onu yazma.\nSon Otobüs, 3. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#zombi #81il #memleket #secvekurtul",
       "first_comment": "Kişi başı bir şehir. Oylama {oylama_sonu}'de bitiyor.",
