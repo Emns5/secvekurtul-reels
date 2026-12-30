@@ -2,7 +2,8 @@
   "release": "videolar",
   "times": {
     "2026-12-31": [
-      "13:00"
+      "13:00",
+      "18:00"
     ]
   },
   "videos": [
@@ -47,6 +48,36 @@
       "date": "2026-12-31",
       "caption": "Yirmi yıl önce kaybolan uçak bu sabah indi. İlk inen baban ✈️\n🅰️ Sarıl\n🅱️ Kaç\nYoruma A ya da B yaz, 2. bölümde çoğunluğun dediği oluyor.\nSen olsan ona sarılır mıydın? 👀\n\nKayıp Uçak, 1. bölüm.\nKurgudur.\n#uçak #baba #gerilim #secvekurtul",
       "first_comment": "A: Sarıl. B: Kaç. Oylama 1 Ocak Cuma 12.00'de bitiyor.",
+      "published": false
+    },
+    {
+      "video": "arayan_sensin_3.mp4",
+      "cover": "arayan_sensin_3.jpg",
+      "date": "2026-12-31",
+      "vote": {
+        "post": "https://www.instagram.com/reel/Dhk6NGGBwxe/",
+        "until": "2026-12-31T17:00",
+        "options": {
+          "A": [
+            "kapıyı aç",
+            "aç",
+            "açsın",
+            "açalım"
+          ],
+          "B": [
+            "sakın açma",
+            "açma",
+            "açmasın",
+            "açmayalım"
+          ]
+        },
+        "video": "arayan_sensin_3_{oy}.mp4"
+      },
+      "caption": {
+        "A": "Siz A dediniz, kapıyı açtın. Dışarıda kimse yoktu, çünkü artık yanında oturuyor 📱❄️\n🅰️ Kontağı çevir\n🅱️ Kornaya bas\nYoruma A ya da B yaz, finalde çoğunluğun dediği oluyor.\nKime güvenirdin: yanındakine mi, telefondakine mi? 👀\n\nArayan Sensin, 3. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
+        "B": "Siz B dediniz, kapıyı açmadın. Ama o zaten içerideydi 📱❄️\n🅰️ Kontağı çevir\n🅱️ Kornaya bas\nYoruma A ya da B yaz, finalde çoğunluğun dediği oluyor.\nKime güvenirdin: yanındakine mi, telefondakine mi? 👀\n\nArayan Sensin, 3. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul"
+      },
+      "first_comment": "A: Kontağı çevir. B: Kornaya bas. Oylama 1 Ocak Cuma 17.00'de bitiyor, final aynı akşam.",
       "published": false
     },
     {
