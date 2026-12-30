@@ -1,7 +1,7 @@
 {
   "release": "videolar",
   "times": {
-    "2026-12-30": "20:45"
+    "2026-12-30": "18:00"
   },
   "videos": [
     {
@@ -28,9 +28,17 @@
       "permalink": "https://www.instagram.com/reel/DhiUwiESZ_n/"
     },
     {
+      "video": "arayan_sensin_2.mp4",
+      "cover": "arayan_sensin_2.jpg",
+      "date": "2026-12-30",
+      "caption": "Siz A dediniz, arabada kaldın. Ama dışarıda biri var ve seni arıyor 📱❄️\n🅰️ Kapıyı aç\n🅱️ Sakın açma\nYoruma A ya da B yaz, 3. bölümde çoğunluğun dediği oluyor.\nSence ölü olan kim? 👀\n\nArayan Sensin, 2. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
+      "first_comment": "A: Kapıyı aç. B: Sakın açma. Oylama 31 Aralık Perşembe 17.00'de bitiyor.",
+      "published": false
+    },
+    {
       "video": "son_otobus_3.mp4",
       "cover": "son_otobus_3.jpg",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "vote": {
         "post": "https://www.instagram.com/p/Dhdy8sHprN6/",
         "until": "2026-12-29T20:00",
@@ -59,7 +67,7 @@
     {
       "video": "kayip_ucak_1.mp4",
       "cover": "kayip_ucak_1.jpg",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "caption": "Yirmi yıl önce kaybolan uçak bu sabah indi. İlk inen baban ve artık seninle yaşıt ✈️\n🅰️ Koş, sarıl\n🅱️ Yaklaşma\nYoruma A ya da B yaz, 2. bölümde çoğunluğun dediği oluyor.\n\nKurgudur. Ses: elevenlabs.io\n#uçak #baba #gerilim #secvekurtul",
       "first_comment": "A: Koş, sarıl. B: Yaklaşma. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
@@ -67,7 +75,7 @@
     {
       "video": "son_otobus_4.mp4",
       "cover": "son_otobus_4.jpg",
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "vote": {
         "post": "son_otobus_3.mp4",
         "options": "iller",
@@ -90,7 +98,7 @@
     {
       "video": "kayip_ucak_2.mp4",
       "cover": "kayip_ucak_2.jpg",
-      "date": "2027-01-02",
+      "date": "2027-01-03",
       "vote": {
         "post": "kayip_ucak_1.mp4",
         "options": {
@@ -115,7 +123,7 @@
     {
       "video": "son_otobus_5.mp4",
       "cover": "son_otobus_5.jpg",
-      "date": "2027-01-03",
+      "date": "2027-01-04",
       "vote": {
         "post": "son_otobus_4.mp4",
         "options": {
@@ -139,7 +147,7 @@
     {
       "video": "kayip_ucak_3.mp4",
       "cover": "kayip_ucak_3.jpg",
-      "date": "2027-01-04",
+      "date": "2027-01-05",
       "vote": {
         "post": "kayip_ucak_2.mp4",
         "options": {
@@ -163,7 +171,7 @@
     {
       "video": "son_otobus_final.mp4",
       "cover": "son_otobus_final.jpg",
-      "date": "2027-01-05",
+      "date": "2027-01-06",
       "vote": {
         "post": "son_otobus_5.mp4",
         "options": {
@@ -189,7 +197,7 @@
     {
       "video": "kayip_ucak_final.mp4",
       "cover": "kayip_ucak_final.jpg",
-      "date": "2027-01-06",
+      "date": "2027-01-07",
       "vote": {
         "post": "kayip_ucak_3.mp4",
         "options": {
