@@ -1,7 +1,9 @@
 {
   "release": "videolar",
   "times": {
-    "2026-12-30": "18:00"
+    "2026-12-31": [
+      "13:00"
+    ]
   },
   "videos": [
     {
@@ -40,9 +42,17 @@
       "permalink": "https://www.instagram.com/reel/Dhk6NGGBwxe/"
     },
     {
+      "video": "kayip_ucak_1.mp4",
+      "cover": "kayip_ucak_1.jpg",
+      "date": "2026-12-31",
+      "caption": "Yirmi yıl önce kaybolan uçak bu sabah indi. İlk inen baban ✈️\n🅰️ Sarıl\n🅱️ Kaç\nYoruma A ya da B yaz, 2. bölümde çoğunluğun dediği oluyor.\nSen olsan ona sarılır mıydın? 👀\n\nKayıp Uçak, 1. bölüm.\nKurgudur.\n#uçak #baba #gerilim #secvekurtul",
+      "first_comment": "A: Sarıl. B: Kaç. Oylama 1 Ocak Cuma 12.00'de bitiyor.",
+      "published": false
+    },
+    {
       "video": "son_otobus_3.mp4",
       "cover": "son_otobus_3.jpg",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "vote": {
         "post": "https://www.instagram.com/p/Dhdy8sHprN6/",
         "until": "2026-12-29T20:00",
@@ -69,14 +79,6 @@
       "published": false
     },
     {
-      "video": "kayip_ucak_1.mp4",
-      "cover": "kayip_ucak_1.jpg",
-      "date": "2027-01-01",
-      "caption": "Yirmi yıl önce kaybolan uçak bu sabah indi. İlk inen baban ve artık seninle yaşıt ✈️\n🅰️ Koş, sarıl\n🅱️ Yaklaşma\nYoruma A ya da B yaz, 2. bölümde çoğunluğun dediği oluyor.\n\nKurgudur. Ses: elevenlabs.io\n#uçak #baba #gerilim #secvekurtul",
-      "first_comment": "A: Koş, sarıl. B: Yaklaşma. Oylama {oylama_sonu}'de bitiyor.",
-      "published": false
-    },
-    {
       "video": "son_otobus_4.mp4",
       "cover": "son_otobus_4.jpg",
       "date": "2027-01-02",
@@ -97,31 +99,6 @@
       },
       "caption": "Bu bölümü bir sesli, bir de sesini kapatıp izle 🔇\n🅰️ Dinle: Annen geri gelir.\n🅱️ Sesi kapat: Annene ne olduğunu hiç öğrenemezsin.\nSen kime inanıyorsun?\nSon Otobüs, 4. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#korku #gerilim #senaryo #secvekurtul",
       "first_comment": "A: Sese inan, B: Yazıya inan. Oylama {oylama_sonu}'de bitiyor.",
-      "published": false
-    },
-    {
-      "video": "kayip_ucak_2.mp4",
-      "cover": "kayip_ucak_2.jpg",
-      "date": "2027-01-03",
-      "vote": {
-        "post": "kayip_ucak_1.mp4",
-        "options": {
-          "A": [
-            "koş",
-            "sarıl",
-            "koşsun",
-            "sarılsın"
-          ],
-          "B": [
-            "yaklaşma",
-            "yaklaşmam",
-            "yaklaşmasın"
-          ]
-        },
-        "video": "kayip_ucak_2_{oy}.mp4"
-      },
-      "caption": "Babanla geçen her 10 dakika senden bir yıl alıyor ⌚\n🅰️ Yanında kal\n🅱️ Uzaklaş\nKayıp Uçak, 2. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#baba #ikilem #gerilim #secvekurtul",
-      "first_comment": "A: Yanında kal. B: Uzaklaş. Oylama {oylama_sonu}'de bitiyor.",
       "published": false
     },
     {
@@ -149,30 +126,6 @@
       "published": false
     },
     {
-      "video": "kayip_ucak_3.mp4",
-      "cover": "kayip_ucak_3.jpg",
-      "date": "2027-01-05",
-      "vote": {
-        "post": "kayip_ucak_2.mp4",
-        "options": {
-          "A": [
-            "yanında kal",
-            "kal",
-            "kalsın"
-          ],
-          "B": [
-            "uzaklaş",
-            "uzaklaşırım",
-            "uzaklaşsın"
-          ]
-        },
-        "video": "kayip_ucak_3_{oy}.mp4"
-      },
-      "caption": "Koltuklar dolarsa yılların geri dönecek. Baban kalabilir, yerine biri binerse 💺\n🅰️ Yerine sen bin\n🅱️ Babanı bindir\nKayıp Uçak, 3. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#uçak #baba #ikilem #secvekurtul",
-      "first_comment": "A: Sen bin. B: Babanı bindir. Oylama {oylama_sonu}'de bitiyor. Final ertesi akşam 19.00'da.",
-      "published": false
-    },
-    {
       "video": "son_otobus_final.mp4",
       "cover": "son_otobus_final.jpg",
       "date": "2027-01-06",
@@ -196,35 +149,6 @@
         "B": "Bu gece telefonun çalarsa açma 📵\nSıradaki hikâyeyi sen seç:\n🅰️ Boğaz bir gecede kurudu, dibinde bir kapı var.\n🅱️ 85 milyon kişi aynı gece aynı rüyayı gördü.\nSon Otobüs, final. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#final #korku #senaryo #secvekurtul"
       },
       "first_comment": "A: Boğaz, B: Rüya. Oylama {oylama_sonu}'de bitiyor.",
-      "published": false
-    },
-    {
-      "video": "kayip_ucak_final.mp4",
-      "cover": "kayip_ucak_final.jpg",
-      "date": "2027-01-07",
-      "vote": {
-        "post": "kayip_ucak_3.mp4",
-        "options": {
-          "A": [
-            "sen bin",
-            "bin",
-            "ben binerim",
-            "binerim"
-          ],
-          "B": [
-            "babanı bindir",
-            "bindir",
-            "babanı",
-            "babam binsin"
-          ]
-        },
-        "video": "kayip_ucak_final_{oy}.mp4"
-      },
-      "caption": {
-        "A": "Yirmi yıl bekleyen bu sefer oydu ❤️\nSeni hep bekleyen birini etiketle.\nKayıp Uçak, final. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#baba #uçak #final #secvekurtul",
-        "B": "Saat hâlâ geriye sayıyor ⌚\nYirmi yıl sonra uçak yine inecek, bu videoyu unutma.\nKayıp Uçak, final. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#uçak #baba #final #secvekurtul"
-      },
-      "first_comment": "Sence doğru karar mıydı? Sıradaki hikâye ne olsun, yaz 👇",
       "published": false
     },
     {
