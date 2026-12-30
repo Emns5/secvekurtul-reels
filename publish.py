@@ -557,6 +557,12 @@ def deneme_kontrolu(videolar):
                                                     else "Bütün dosyalar yerinde."))
 
 
+def bugun_cikan(videolar):
+    """Bugün robotun ya da elle paylaşılan video sayısı."""
+    return sum(v.get("by") in ("zamanli", "elle") and v["published_at"].startswith(simdi().date().isoformat())
+               for v in videolar if v.get("published_at"))
+
+
 def calistir():
     if not (IG_ID and ILK_TOKEN):
         raise Dur("Secrets eksik. Adları birebir IG_ACCESS_TOKEN ve IG_USER_ID olmalı.")
@@ -564,23 +570,25 @@ def calistir():
     hesap_kontrolu()
     kuyruk = kuyruk_oku()
     videolar = kuyruk["videos"]
-    # queue.json'daki "times" tek bir günün saatini değiştirir ("2026-12-29": "18:00"). En erken 18:00 olmalı.
-    cikis_saati = kuyruk.get("times", {}).get(simdi().date().isoformat(), PAYLASIM_SAATI)
+    # queue.json'daki "times" tek bir günün saatini değiştirir ("2026-12-29": "18:00"). Liste yazılırsa o gün o kadar
+    # video çıkar ("2026-12-31": ["13:00", "18:00"]): her saatte sıradaki.
+    saatler = kuyruk.get("times", {}).get(simdi().date().isoformat(), PAYLASIM_SAATI)
+    saatler = sorted([saatler] if isinstance(saatler, str) else saatler)
     if MOD == "deneme":
         deneme_kontrolu(videolar)
     videolar = oylari_say(videolar)
 
-    saat, dakika = map(int, cikis_saati.split(":"))
-    paylasim = simdi().replace(hour=saat, minute=dakika, second=0, microsecond=0)
-    if MOD == "zamanli" and paylasim - simdi() > timedelta(minutes=100):
-        return yaz(f"Saat daha erken, bugünün videosu {cikis_saati} için hazırlanacak.")
-
     atla = {}
     while len(atla) < 3:
         bugun = simdi().date().isoformat()
-        if MOD == "zamanli" and any(v.get("by") in ("zamanli", "elle") and v["published_at"].startswith(bugun)
-                                    for v in videolar if v.get("published_at")):
+        cikan = bugun_cikan(videolar)
+        if MOD == "zamanli" and cikan >= len(saatler):
             return yaz("Bugünün videosu zaten paylaşılmış.")
+        cikis_saati = saatler[min(cikan, len(saatler) - 1)]
+        saat, dakika = map(int, cikis_saati.split(":"))
+        paylasim = simdi().replace(hour=saat, minute=dakika, second=0, microsecond=0)
+        if MOD == "zamanli" and paylasim - simdi() > timedelta(minutes=100):
+            return yaz(f"Saat daha erken, bugünün videosu {cikis_saati} için hazırlanacak.")
         v = siradaki(videolar, atla)
         if not v:
             break

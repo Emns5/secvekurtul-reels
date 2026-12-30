@@ -2,7 +2,7 @@ name: Saat
 
 # GitHub'ın zamanlayıcısı saatlerce gecikebiliyor, saati bu yüzden bu iş tutar.
 # "bir-saat" ortamı her çalışmayı 60 dakika bekletir, beklerken sunucu kullanılmaz. Süre dolunca iş sonraki saati
-# kurar, 17.30'dan sonraysa Günlük Reels'i çalıştırır. O da videoyu 19.00'da yayınlar, yayınladıysa bir şey yapmaz.
+# kurar, paylaşım saati yakınsa Günlük Reels'i çalıştırır. O da videoyu saatinde yayınlar, yayınladıysa bir şey yapmaz.
 on:
   workflow_dispatch:
     inputs:
@@ -16,6 +16,7 @@ on:
 
 permissions:
   actions: write
+  contents: read
 
 jobs:
   saat:
@@ -44,7 +45,17 @@ jobs:
           done
           exit 1
 
-      - name: Akşamsa Günlük Reels'i çalıştır
+      # queue.json'daki "times" o güne daha erken bir saat verdiyse (13:00 gibi) ona 95 dakika kala da çalıştırır.
+      - name: Paylaşım yakınsa Günlük Reels'i çalıştır
         if: always()
         run: |
-          if [ "$(TZ=Europe/Istanbul date +%H%M)" -ge 1730 ]; then gh workflow run daily_reels.yml -f mod=zamanli; fi
+          export TZ=Europe/Istanbul
+          simdi=$(( 10#$(date +%H) * 60 + 10#$(date +%M) )); calis=0
+          [ "$simdi" -ge 1050 ] && calis=1
+          saatler=$(gh api "repos/$GH_REPO/contents/queue.json" -H "Accept: application/vnd.github.raw" |
+            jq -r --arg g "$(date +%F)" '(.times[$g] // []) | if type == "string" then [.] else . end | .[]' || true)
+          for s in $saatler; do
+            kalan=$(( 10#${s%%:*} * 60 + 10#${s##*:} - simdi ))
+            if [ "$kalan" -ge -10 ] && [ "$kalan" -le 95 ]; then calis=1; fi
+          done
+          if [ "$calis" = 1 ]; then gh workflow run daily_reels.yml -f mod=zamanli; fi
