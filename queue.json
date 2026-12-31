@@ -127,9 +127,39 @@
       "published": false
     },
     {
+      "video": "arayan_sensin_final.mp4",
+      "cover": "arayan_sensin_final.jpg",
+      "date": "2027-01-01",
+      "vote": {
+        "post": "https://www.instagram.com/reel/DhnZMTohZO_/",
+        "until": "2027-01-01T17:00",
+        "options": {
+          "A": [
+            "kontağı çevir",
+            "kontak",
+            "çevir",
+            "çevirsin"
+          ],
+          "B": [
+            "kornaya bas",
+            "korna",
+            "bas",
+            "bassın"
+          ]
+        },
+        "video": "arayan_sensin_final_{oy}B.mp4"
+      },
+      "caption": {
+        "A": "Siz A dediniz, kontağı çevirdin. Farlar yandı... Karda üç kişi duruyordu 📱❄️\nFinal bölümü. İlk bölümde sen hangisini seçmiştin?\n🅰️ Arabada kal\n🅱️ Arabadan in\nYoruma A ya da B yaz 👇\n\nArayan Sensin, final. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
+        "B": "Siz B dediniz, kornaya bastın. Karanlıktan üç korna cevap verdi 📱❄️\nFinal bölümü. İlk bölümde sen hangisini seçmiştin?\n🅰️ Arabada kal\n🅱️ Arabadan in\nYoruma A ya da B yaz 👇\n\nArayan Sensin, final. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul"
+      },
+      "first_comment": "A: Arabada kal. B: Arabadan in. İlk bölümde hangisini seçmiştin?",
+      "published": false
+    },
+    {
       "video": "son_otobus_3.mp4",
       "cover": "son_otobus_3.jpg",
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "vote": {
         "post": "https://www.instagram.com/p/Dhdy8sHprN6/",
         "until": "2026-12-29T20:00",
@@ -158,7 +188,7 @@
     {
       "video": "son_otobus_4.mp4",
       "cover": "son_otobus_4.jpg",
-      "date": "2027-01-02",
+      "date": "2027-01-03",
       "vote": {
         "post": "son_otobus_3.mp4",
         "options": "iller",
@@ -181,7 +211,7 @@
     {
       "video": "son_otobus_5.mp4",
       "cover": "son_otobus_5.jpg",
-      "date": "2027-01-04",
+      "date": "2027-01-05",
       "vote": {
         "post": "son_otobus_4.mp4",
         "options": {
@@ -205,7 +235,7 @@
     {
       "video": "son_otobus_final.mp4",
       "cover": "son_otobus_final.jpg",
-      "date": "2027-01-06",
+      "date": "2027-01-07",
       "vote": {
         "post": "son_otobus_5.mp4",
         "options": {
