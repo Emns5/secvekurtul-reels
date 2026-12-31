@@ -79,7 +79,12 @@
             "açmayalım"
           ]
         },
-        "video": "arayan_sensin_3_{oy}.mp4"
+        "video": "arayan_sensin_3_{oy}.mp4",
+        "winner": "B",
+        "count": {
+          "B": 4,
+          "A": 1
+        }
       },
       "caption": {
         "A": "Siz A dediniz, kapıyı açtın. Dışarıda kimse yoktu, çünkü artık yanında oturuyor 📱❄️\n🅰️ Kontağı çevir\n🅱️ Kornaya bas\nYoruma A ya da B yaz, finalde çoğunluğun dediği oluyor.\nKime güvenirdin: yanındakine mi, telefondakine mi? 👀\n\nArayan Sensin, 3. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
