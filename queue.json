@@ -4,6 +4,10 @@
     "2026-12-31": [
       "13:00",
       "18:00"
+    ],
+    "2027-01-01": [
+      "13:00",
+      "18:00"
     ]
   },
   "videos": [
@@ -82,6 +86,34 @@
         "B": "Siz B dediniz, kapıyı açmadın. Ama o zaten içerideydi 📱❄️\n🅰️ Kontağı çevir\n🅱️ Kornaya bas\nYoruma A ya da B yaz, finalde çoğunluğun dediği oluyor.\nKime güvenirdin: yanındakine mi, telefondakine mi? 👀\n\nArayan Sensin, 3. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul"
       },
       "first_comment": "A: Kontağı çevir. B: Kornaya bas. Oylama 1 Ocak Cuma 17.00'de bitiyor, final aynı akşam.",
+      "published": false
+    },
+    {
+      "video": "kayip_ucak_2.mp4",
+      "cover": "kayip_ucak_2.jpg",
+      "date": "2027-01-01",
+      "vote": {
+        "post": "https://www.instagram.com/reel/Dhm2UjlBDAi/",
+        "until": "2027-01-01T12:00",
+        "options": {
+          "A": [
+            "sarıl",
+            "sarılsın",
+            "sarılalım"
+          ],
+          "B": [
+            "kaç",
+            "kaçsın",
+            "kaçalım"
+          ]
+        },
+        "video": "kayip_ucak_2_{oy}.mp4"
+      },
+      "caption": {
+        "A": "Siz A dediniz, babana sarıldın. Buz gibiydi... kalbi atmıyordu ✈️🌊\n🅰️ Uçağa bin\n🅱️ Anneni al, kaç\nYoruma A ya da B yaz, sonraki bölümde çoğunluğun dediği oluyor.\nSen olsan o uçağa biner miydin? 👀\n\nKayıp Uçak, 2. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
+        "B": "Siz B dediniz, babandan kaçtın. Peşinden koşmadı, sadece bir şey söyledi ✈️🌊\n🅰️ Uçağa bin\n🅱️ Anneni al, kaç\nYoruma A ya da B yaz, sonraki bölümde çoğunluğun dediği oluyor.\nSen olsan o uçağa biner miydin? 👀\n\nKayıp Uçak, 2. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul"
+      },
+      "first_comment": "A: Uçağa bin. B: Anneni al, kaç. Oylama 2 Ocak Cumartesi 12.00'de bitiyor.",
       "published": false
     },
     {

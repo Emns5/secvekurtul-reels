@@ -369,6 +369,25 @@ def oylari_say(videolar):
     return videolar
 
 
+def oy_bitisini_bekle(videolar, paylasim):
+    """Sıradaki bölümün oylaması paylaşım saatinden önce bitiyorsa bitişini bekler, sonra oyları yeniden sayar."""
+    bugun = simdi().date().isoformat()
+    for v in videolar:
+        oylama = v.get("vote")
+        if v.get("published") or v.get("error") or v.get("date") != bugun:
+            continue
+        if not oylama or oylama.get("winner"):
+            break  # sıradaki belli
+        if not oylama.get("until"):
+            continue
+        bitis = datetime.fromisoformat(oylama["until"]).replace(tzinfo=TURKIYE)
+        if simdi() < bitis <= paylasim - timedelta(minutes=10):
+            yaz(f"{v['video']} için oylamanın bitmesi bekleniyor: {tarih_yaz(bitis)}")
+            time.sleep((bitis - simdi()).total_seconds() + 20)
+            return oylari_say(videolar)
+    return videolar
+
+
 def oylu_ad(kalip, kazanan, videolar):
     """"bolum_4_{bolum_3}_{oy}.mp4" gibi bir kalıpta {oy} kazanan, {bolum_3} o bölümde çıkan seçenektir."""
     secilenler = {x["video"].removesuffix(".mp4"): x["choice"] for x in videolar if x.get("choice")}
@@ -589,6 +608,8 @@ def calistir():
         paylasim = simdi().replace(hour=saat, minute=dakika, second=0, microsecond=0)
         if MOD == "zamanli" and paylasim - simdi() > timedelta(minutes=100):
             return yaz(f"Saat daha erken, bugünün videosu {cikis_saati} için hazırlanacak.")
+        if MOD == "zamanli":
+            videolar = oy_bitisini_bekle(videolar, paylasim)
         v = siradaki(videolar, atla)
         if not v:
             break
