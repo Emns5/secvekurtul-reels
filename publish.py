@@ -298,7 +298,7 @@ def oy_bul(yorum, secenekler, haric=()):
                      if il not in haric and k.startswith(ad) and IL_EKI.fullmatch(k[len(ad):])), None)
     tek_harf = len(kelimeler) == 1 and len(set(metin)) == 1  # "AAAA"
     bulunan = {s for s in secenekler if s.lower() in kelimeler or tek_harf and metin[0] == s.lower()}
-    if not bulunan:
+    if not bulunan and not re.match(r"\s*[cçd](?!\w)", yorum.lower()):  # "C: vur kaç" A ya da B değildir
         bulunan = {s for s, sozler in secenekler.items() for soz in sozler if f" {duz(soz)} " in f" {metin} "}
     return bulunan.pop() if len(bulunan) == 1 else None
 
