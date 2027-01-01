@@ -444,8 +444,9 @@ def kazanani_koy(v, videolar):
         uyar(f"Eksik video: {dosya}", f"Oylamayı {kazanan} kazandı ama bu dosya Releases'ta yok. Yükleyince ilk boş "
              "akşam kendiliğinden çıkar.")
         return None
-    metin = v.get("caption", "")
-    return v | {"file": dosya, "choice": kazanan, "caption": metin[kazanan] if isinstance(metin, dict) else metin}
+    secili = {k: m[kazanan] if isinstance(m, dict) else m  # yazı ve ilk yorum her seçenek için ayrı olabilir
+              for k in ("caption", "first_comment") if (m := v.get(k))}
+    return v | {"file": dosya, "choice": kazanan} | secili
 
 
 # ------------------------------------------------------------ video

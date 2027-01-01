@@ -12,6 +12,10 @@
     "2027-01-02": [
       "13:00",
       "18:00"
+    ],
+    "2027-01-03": [
+      "13:00",
+      "18:00"
     ]
   },
   "videos": [
@@ -216,6 +220,87 @@
       "date": "2027-01-02",
       "caption": "Annen karşında oturuyor. Ama az önce sana sesli mesaj attı 📱\n\"Eve gelen ben değilim.\"\n🅰️ Evdeki annen (ya aşağıdaki gerçekse?)\n🅱️ Aşağıdaki annen (ya seni tuzağa çekiyorsa?)\nYoruma A ya da B yaz, 2. bölümde çoğunluğun dediği oluyor.\nKapının önündeki ayakkabılara dikkat et, bir daha izle 👀\n\nHangisi annen? 1. bölüm.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
       "first_comment": "A: Evdeki. B: Aşağıdaki. Oylama 3 Ocak Pazar 17.00'de bitiyor.",
+      "published": false
+    },
+    {
+      "video": "kayip_ucak_final.mp4",
+      "cover": "kayip_ucak_final.jpg",
+      "date": "2027-01-03",
+      "vote": {
+        "post": "kayip_ucak_3.mp4",
+        "until": "2027-01-03T12:00",
+        "options": {
+          "A": [
+            "elini tut",
+            "tut",
+            "tutarım",
+            "tutardım",
+            "tutsun",
+            "tutalım",
+            "bırakma",
+            "elini bırakma",
+            "bırakmam",
+            "bırakmazdım"
+          ],
+          "B": [
+            "elini bırak",
+            "bırak",
+            "bırakırım",
+            "bırakırdım",
+            "bıraksın",
+            "bırakalım",
+            "tutma",
+            "elini tutma",
+            "tutmam",
+            "tutmazdım"
+          ]
+        },
+        "video": "kayip_ucak_final_{oy}.mp4"
+      },
+      "caption": {
+        "A": "20 yıl önce kaybolan uçak bu sabah senin için indi ✈️\nSiz A dediniz, babanın elini tuttun. Tam 20 yıl sonra uçak yine indi, ilk inen sendin.\nSence annen sana sarıldı mı?\n🅰️ Sarıldı\n🅱️ Kaçtı\nBiniş kartındaki tarihe dikkat et, bir daha izle 👀\n\nKayıp Uçak, final. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #baba #secvekurtul",
+        "B": "20 yıl önce kaybolan uçak bu sabah senin için indi ✈️\nSiz B dediniz, babanın elini bıraktın. Tam 20 yıl sonra uçak yine indi, bu kez çocuğun koştu.\nSen olsan ona anlatır mıydın?\n🅰️ Söylerdim\n🅱️ Saklardım\nBir daha izle, ilk inene iyi bak 👀\n\nKayıp Uçak, final. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #baba #secvekurtul"
+      },
+      "first_comment": {
+        "A": "Annen sana sarıldı mı? A: Sarıldı. B: Kaçtı.",
+        "B": "Sen olsan söyler miydin? A: Söylerdim. B: Saklardım."
+      },
+      "published": false
+    },
+    {
+      "video": "hangisi_annen_2.mp4",
+      "cover": "hangisi_annen_2.jpg",
+      "date": "2027-01-03",
+      "vote": {
+        "post": "hangisi_annen_1.mp4",
+        "until": "2027-01-03T17:00",
+        "options": {
+          "A": [
+            "evdeki",
+            "evdekine",
+            "evdeki annem",
+            "evdeki anne",
+            "evde olan",
+            "evde"
+          ],
+          "B": [
+            "aşağıdaki",
+            "aşağıdakine",
+            "aşağıdaki annem",
+            "aşağıdaki anne",
+            "aşağıda",
+            "aşağı",
+            "sokaktaki",
+            "dışarıdaki"
+          ]
+        },
+        "video": "hangisi_annen_2_{oy}.mp4"
+      },
+      "caption": {
+        "A": "İki annen var: biri evde, biri aşağıda. İkisi de annen değil 📱\nSiz A dediniz, evdekine inandın. Sonra babandan mesaj geldi: \"Annen yanımda.\"\n🅰️ 'Gelmeyin' yaz (tek başına kalırsın)\n🅱️ 'Yardım edin' yaz (onlar da eve girer)\nYoruma A ya da B yaz, finalde çoğunluğun dediği oluyor.\nTelefonun ekranındaki yansımada biri eksik. Bir daha izle 👀\n\nHangisi annen? 2. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
+        "B": "İki annen var: biri evde, biri aşağıda. İkisi de annen değil 📱\nSiz B dediniz, aşağıdakine inandın. Sonra babandan mesaj geldi: \"Annen yanımda.\"\n🅰️ 'Gelmeyin' yaz (tek başına kalırsın)\n🅱️ 'Yardım edin' yaz (onlar da eve girer)\nYoruma A ya da B yaz, finalde çoğunluğun dediği oluyor.\nTelefonun ekranındaki yansımada biri eksik. Bir daha izle 👀\n\nHangisi annen? 2. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul"
+      },
+      "first_comment": "A: Gelmeyin yaz. B: Yardım edin yaz. Oylama 4 Ocak Pazartesi 17.00'de bitiyor.",
       "published": false
     },
     {
