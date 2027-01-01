@@ -117,7 +117,12 @@
             "kaçalım"
           ]
         },
-        "video": "kayip_ucak_2_{oy}.mp4"
+        "video": "kayip_ucak_2_{oy}.mp4",
+        "winner": "B",
+        "count": {
+          "B": 4,
+          "A": 3
+        }
       },
       "caption": {
         "A": "20 yıl önce kaybolan uçak bu sabah indi. İçinden baban çıktı ✈️\nSiz A dediniz, ona sarıldın. Buz gibiydi, kalbi atmıyordu.\n🅰️ Uçağa bin\n🅱️ Anneni al, kaç\nA mı, B mi? Çoğunluk ne derse sonraki bölüm öyle gidiyor.\nBabanın koltuk numarasına dikkat ettin mi? Bir daha izle 👀\n\nKayıp Uçak, 2. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
