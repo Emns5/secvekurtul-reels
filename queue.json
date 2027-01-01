@@ -8,7 +8,8 @@
     "2027-01-01": [
       "13:00",
       "18:00"
-    ]
+    ],
+    "2027-01-02": "13:00"
   },
   "videos": [
     {
@@ -164,6 +165,46 @@
         "B": "Telefonunun şarjı saatler önce bitti ama çalıyor. Arayan sensin 📱❄️\nSiz B dediniz, kornaya bastın. Karanlıktan üç korna cevap verdi.\nSabah arabada bulunan hanginizdi?\n🅰️ Sendin\n🅱️ Onlardan biri\nKemerlere dikkat et, bir daha izle 👀\n\nArayan Sensin, final. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul"
       },
       "first_comment": "A: Sendin. B: Onlardan biri. Sence sabah bulunan kimdi?",
+      "published": false
+    },
+    {
+      "video": "kayip_ucak_3.mp4",
+      "cover": "kayip_ucak_3.jpg",
+      "date": "2027-01-02",
+      "vote": {
+        "post": "https://www.instagram.com/reel/DhpbryYh8NW/",
+        "until": "2027-01-02T12:00",
+        "options": {
+          "A": [
+            "uçağa bin",
+            "bin",
+            "binerim",
+            "binerdim",
+            "binsin",
+            "uçağa"
+          ],
+          "B": [
+            "anneni al kaç",
+            "anneni al",
+            "annemi al",
+            "annemi alır",
+            "annemi alırım",
+            "annemi alıp",
+            "annenle kaç",
+            "kaç",
+            "kaçarım",
+            "kaçardım",
+            "kaçsın",
+            "kaçın"
+          ]
+        },
+        "video": "kayip_ucak_3_{oy}.mp4"
+      },
+      "caption": {
+        "A": "20 yıl önce kaybolan uçakta senin çocukluk ayakkabın var ✈️\nSiz A dediniz, uçağa bindin. Annen kapıda kaldı.\nBaban elini uzattı. Kalkışa bir dakika.\n🅰️ Elini tut (bu uçak bir daha inmez)\n🅱️ Elini bırak (20 yıl sonra çocuğun için iner)\nYoruma A ya da B yaz, finalde çoğunluğun dediği oluyor.\n12C'de ne var? Bir daha izle 👀\n\nKayıp Uçak, 3. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
+        "B": "20 yıl önce kaybolan uçakta senin çocukluk ayakkabın var ✈️\nSiz B dediniz, annenin elini tutup kaçtın. Ama açtığın kapı uçağa çıktı.\nBaban elini uzattı. Kalkışa bir dakika.\n🅰️ Elini tut (bu uçak bir daha inmez)\n🅱️ Elini bırak (20 yıl sonra çocuğun için iner)\nYoruma A ya da B yaz, finalde çoğunluğun dediği oluyor.\n12C'de ne var? Bir daha izle 👀\n\nKayıp Uçak, 3. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul"
+      },
+      "first_comment": "A: Elini tut. B: Elini bırak. Oylama 3 Ocak Pazar 12.00'de bitiyor.",
       "published": false
     },
     {
