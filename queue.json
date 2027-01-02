@@ -1,5 +1,6 @@
 {
   "release": "videolar",
+  "az": -1,
   "times": {
     "2026-12-31": [
       "13:00",
@@ -13,11 +14,15 @@
       "13:00"
     ],
     "2027-01-03": [
-      "13:00",
-      "18:00"
+      "13:00"
     ],
-    "2027-01-04": "18:00",
-    "2027-01-05": "18:00"
+    "2027-01-04": [],
+    "2027-01-05": [],
+    "2027-01-06": [],
+    "2027-01-07": [],
+    "2027-01-08": [],
+    "2027-01-09": [],
+    "2027-01-10": []
   },
   "videos": [
     {
@@ -235,15 +240,6 @@
       "permalink": "https://www.instagram.com/reel/DhsAXRaMBkg/"
     },
     {
-      "video": "hangisi_annen_1.mp4",
-      "cover": "hangisi_annen_1.jpg",
-      "date": "2027-01-02",
-      "caption": "Annen karşında oturuyor. Ama az önce sana sesli mesaj attı 📱\n\"Eve gelen ben değilim.\"\n🅰️ Evdeki annen (ya aşağıdaki gerçekse?)\n🅱️ Aşağıdaki annen (ya seni tuzağa çekiyorsa?)\nYoruma A ya da B yaz, 2. bölümde çoğunluğun dediği oluyor.\nEvdekinin ayağına iyi bak, bir daha izle 👀\nBunu annene gönder, bakalım hangisini seçecek 😅\n\nHangisi annen? 1. bölüm.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
-      "first_comment": "A: Evdeki. B: Aşağıdaki. Oylama 3 Ocak Pazar 17.00'de bitiyor.",
-      "published": false,
-      "container_id": "18001643087852854"
-    },
-    {
       "video": "kayip_ucak_final.mp4",
       "cover": "kayip_ucak_final.jpg",
       "date": "2027-01-03",
@@ -286,221 +282,6 @@
         "A": "Annen sana sarıldı mı? A: Sarıldı. B: Kaçtı.",
         "B": "Sen olsan söyler miydin? A: Söylerdim. B: Saklardım."
       },
-      "published": false
-    },
-    {
-      "video": "hangisi_annen_2.mp4",
-      "cover": "hangisi_annen_2.jpg",
-      "date": "2027-01-03",
-      "vote": {
-        "post": "hangisi_annen_1.mp4",
-        "until": "2027-01-03T17:00",
-        "options": {
-          "A": [
-            "evdeki",
-            "evdekine",
-            "evdeki annem",
-            "evdeki anne",
-            "evde olan",
-            "evde"
-          ],
-          "B": [
-            "aşağıdaki",
-            "aşağıdakine",
-            "aşağıdaki annem",
-            "aşağıdaki anne",
-            "aşağıda",
-            "aşağı",
-            "sokaktaki",
-            "dışarıdaki"
-          ]
-        },
-        "video": "hangisi_annen_2_{oy}.mp4"
-      },
-      "caption": {
-        "A": "İki annen var: biri evde, biri aşağıda. İkisi de annen değil 📱\nSiz A dediniz, evdekine inandın. Sonra babandan mesaj geldi: \"Annen yanımda.\"\n🅰️ 'Gelmeyin' yaz (tek başına kalırsın)\n🅱️ 'Yardım edin' yaz (onlar da eve girer)\nYoruma A ya da B yaz, finalde çoğunluğun dediği oluyor.\nTelefonun ekranındaki yansımada biri eksik. Bir daha izle 👀\nKardeşine gönder, o olsa ne yazardı? 😅\n\nHangisi annen? 2. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
-        "B": "İki annen var: biri evde, biri aşağıda. İkisi de annen değil 📱\nSiz B dediniz, aşağıdakine inandın. Sonra babandan mesaj geldi: \"Annen yanımda.\"\n🅰️ 'Gelmeyin' yaz (tek başına kalırsın)\n🅱️ 'Yardım edin' yaz (onlar da eve girer)\nYoruma A ya da B yaz, finalde çoğunluğun dediği oluyor.\nTelefonun ekranındaki yansımada biri eksik. Bir daha izle 👀\nKardeşine gönder, o olsa ne yazardı? 😅\n\nHangisi annen? 2. bölüm. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul"
-      },
-      "first_comment": "A: Gelmeyin yaz. B: Yardım edin yaz. Oylama 4 Ocak Pazartesi 17.00'de bitiyor.",
-      "published": false
-    },
-    {
-      "video": "hangisi_annen_final.mp4",
-      "cover": "hangisi_annen_final.jpg",
-      "date": "2027-01-04",
-      "vote": {
-        "post": "hangisi_annen_2.mp4",
-        "until": "2027-01-04T17:00",
-        "options": {
-          "A": [
-            "gelmeyin",
-            "gelmeyin yaz",
-            "gelmeyin yazardım",
-            "gelmesinler",
-            "gelme",
-            "gelmeyin derdim"
-          ],
-          "B": [
-            "yardım edin",
-            "yardım edin yaz",
-            "yardım et",
-            "yardım isterdim",
-            "yardım isterim",
-            "yardım iste",
-            "yardım"
-          ]
-        },
-        "video": "hangisi_annen_final_{oy}.mp4"
-      },
-      "caption": {
-        "A": "Evde üç annen var, yalnızca biri gerçek 📱\nSiz A dediniz, 'Gelmeyin' yazdın. Ama annen dinlemedi, yukarı koştu.\nSonra annenin telefonuna senden bir mesaj geldi: \"Sakın eve girme. İçerideki ben değilim.\"\nAnnen kime inansın?\n🅰️ Sana\n🅱️ Mesaja\nKapının önündeki ayakkabıları say, sonra 1. bölüme bak 👟👀\nBunu annene gönder: \"Bana mı inanırdın, mesaja mı?\" 😅\n\nHangisi annen? Final. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #anne #secvekurtul",
-        "B": "Evde üç annen var, yalnızca biri gerçek 📱\nSiz B dediniz, 'Yardım edin' yazdın. Annen babanı beklemeden yukarı koştu.\nSonra annenin telefonuna senden bir mesaj geldi: \"Sakın eve girme. İçerideki ben değilim.\"\nAnnen kime inansın?\n🅰️ Sana\n🅱️ Mesaja\nKapının önündeki ayakkabıları say, sonra 1. bölüme bak 👟👀\nBunu annene gönder: \"Bana mı inanırdın, mesaja mı?\" 😅\n\nHangisi annen? Final. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #anne #secvekurtul"
-      },
-      "first_comment": "Annen kime inansın? A: Sana. B: Mesaja.",
-      "published": false
-    },
-    {
-      "video": "uc_kez_calarsa_1.mp4",
-      "cover": "uc_kez_calarsa_1.jpg",
-      "date": "2027-01-05",
-      "caption": "Bu akşam telefonu üç kez çalan herkes yok oluyor 📵\nSadece sessizdekiler kurtuluyor.\nAnnenin ilaç alarmı tam 20.00'de çalacak. Saat 19.55.\n🅰️ Ara (üçüncü çalıştan önce açar mı?)\n🅱️ Koş (alarmdan önce yetişir misin?)\nBaşka yolun varsa yaz, 2. bölümde deneyelim.\nAnnenin saatine iyi bak 👀\nTelefonu hep son seste olan arkadaşına gönder, haberi olsun 😅\n\nÜç Kez Çalarsa, 1. bölüm.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
-      "first_comment": "A: Ara. B: Koş. Başka yolun varsa onu da yaz.",
-      "published": false
-    },
-    {
-      "video": "alt_kat_1.mp4",
-      "cover": "alt_kat_1.jpg",
-      "caption": "Alt kat yazdı: \"Tepemde kim koşuyor?\" Ama evde kimse yok 📱\n🅰️ Polisi ara\n🅱️ Kapıcıyı ara\nYoruma A ya da B yaz, 2. bölümde çoğunluğun dediği oluyor.\n\nKurgudur. Ses: elevenlabs.io\n#gerilim #mesaj #komşu #secvekurtul",
-      "first_comment": "A: Polisi ara. B: Kapıcıyı ara. Oylama {oylama_sonu}'de bitiyor.",
-      "published": false
-    },
-    {
-      "video": "alt_kat_2.mp4",
-      "cover": "alt_kat_2.jpg",
-      "vote": {
-        "post": "alt_kat_1.mp4",
-        "options": {
-          "A": [
-            "polisi ara",
-            "polis",
-            "polisi"
-          ],
-          "B": [
-            "kapıcıyı ara",
-            "kapıcı",
-            "kapıcıyı"
-          ]
-        },
-        "video": "alt_kat_2_{oy}.mp4"
-      },
-      "caption": "Gece yarısı yedek anahtarın yerini sorsalar söyler misin? 🔑\n🅰️ Yerini söyle\n🅱️ Söyleme\nAlt Kat, 2. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#gerilim #mesaj #ikilem #secvekurtul",
-      "first_comment": "A: Yerini söyle. B: Söyleme. Oylama {oylama_sonu}'de bitiyor.",
-      "published": false
-    },
-    {
-      "video": "alt_kat_3.mp4",
-      "cover": "alt_kat_3.jpg",
-      "vote": {
-        "post": "alt_kat_2.mp4",
-        "options": {
-          "A": [
-            "yerini söyle",
-            "söyle",
-            "söylesin"
-          ],
-          "B": [
-            "söyleme",
-            "söylemem",
-            "söylemesin"
-          ]
-        },
-        "video": "alt_kat_3_{oy}.mp4"
-      },
-      "caption": "Nermin Teyze üç gündür hastanede. O zaman sana kim yazıyor? 😳\n🅰️ Kapıcıyı uyar\n🅱️ Kimseye yazma\nAlt Kat, 3. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#gerilim #mesaj #ikilem #secvekurtul",
-      "first_comment": "A: Kapıcıyı uyar. B: Kimseye yazma. Oylama {oylama_sonu}'de bitiyor.",
-      "published": false
-    },
-    {
-      "video": "alt_kat_final.mp4",
-      "cover": "alt_kat_final.jpg",
-      "vote": {
-        "post": "alt_kat_3.mp4",
-        "options": {
-          "A": [
-            "kapıcıyı uyar",
-            "uyar",
-            "kapıcıyı",
-            "kapıcı"
-          ],
-          "B": [
-            "kimseye yazma",
-            "yazma",
-            "yazmam"
-          ]
-        },
-        "video": "alt_kat_final_{oy}.mp4"
-      },
-      "caption": {
-        "A": "Evde olmadığını kime yazdığına dikkat et 🔑\nHırsızı kaçıncı bölümde anladın?\nAlt Kat, final. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#gerilim #mesaj #final #secvekurtul",
-        "B": "İki telefon, tek kişi 🚨\nHırsızı kaçıncı bölümde anladın?\nAlt Kat, final. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#gerilim #mesaj #final #secvekurtul"
-      },
-      "first_comment": "Hırsızı kaçıncı bölümde anladın?",
-      "published": false
-    },
-    {
-      "video": "misafir_1.mp4",
-      "cover": "misafir_1.jpg",
-      "caption": "Gece 03.12. Akıllı evin yazdı: \"Evde iki kişi var.\" Sen tek yaşıyorsun 🔴\n🅰️ Kapını kilitle\n🅱️ Uyuyor gibi yap\n\nKurgudur. Ses: elevenlabs.io\n#gerilim #korku #akıllıev #secvekurtul",
-      "first_comment": "A: Kapını kilitle. B: Uyuyor gibi yap. Oylama {oylama_sonu}'de bitiyor.",
-      "published": false
-    },
-    {
-      "video": "misafir_2.mp4",
-      "cover": "misafir_2.jpg",
-      "vote": {
-        "post": "misafir_1.mp4",
-        "options": {
-          "A": [
-            "kapını kilitle",
-            "kilitle",
-            "kapıyı kilitle"
-          ],
-          "B": [
-            "uyuyor gibi yap",
-            "uyuyor",
-            "uyu"
-          ]
-        },
-        "video": "misafir_2_{oy}.mp4"
-      },
-      "caption": "Eve misafir koduyla girmiş. Polis 6 dakika uzakta 🔴\n🅰️ Alarmı çal, kaçsın\n🅱️ Sessiz kal, yakalansın\nMisafir, 2. bölüm. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#gerilim #korku #akıllıev #secvekurtul",
-      "first_comment": "A: Alarmı çal. B: Sessiz kal. Oylama {oylama_sonu}'de bitiyor.",
-      "published": false
-    },
-    {
-      "video": "misafir_final.mp4",
-      "cover": "misafir_final.jpg",
-      "vote": {
-        "post": "misafir_2.mp4",
-        "options": {
-          "A": [
-            "alarmı çal",
-            "alarm",
-            "çal"
-          ],
-          "B": [
-            "sessiz kal",
-            "sessiz",
-            "sus"
-          ]
-        },
-        "video": "misafir_final_{oy}.mp4"
-      },
-      "caption": {
-        "A": "Kapı kodunu ya da yedek anahtarını en son kime verdin? 🔑\nMisafir, final. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#gerilim #final #akıllıev #secvekurtul",
-        "B": "21 gece uyarmış, bildirimleri kapalıymış 📱\nTelefonunda okumadığın kaç bildirim var?\nMisafir, final. Baştan izlemek için profile bak.\n\nKurgudur. Ses: elevenlabs.io\n#gerilim #final #akıllıev #secvekurtul"
-      },
-      "first_comment": "Kapı kodunu ya da yedek anahtarını en son kime verdin?",
       "published": false
     }
   ]

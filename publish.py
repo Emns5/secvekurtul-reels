@@ -596,6 +596,10 @@ def calistir():
     # video çıkar ("2026-12-31": ["13:00", "18:00"]): her saatte sıradaki.
     saatler = kuyruk.get("times", {}).get(simdi().date().isoformat(), PAYLASIM_SAATI)
     saatler = sorted([saatler] if isinstance(saatler, str) else saatler)
+    if not saatler:  # boş liste ("2027-01-04": []): o gün paylaşım yok
+        if MOD == "zamanli":
+            return yaz("Bugün paylaşım yok.")
+        saatler = [PAYLASIM_SAATI]
     if MOD == "deneme":
         deneme_kontrolu(videolar)
     videolar = oylari_say(videolar)
@@ -668,7 +672,7 @@ def calistir():
             uyar(f"Atlanan video: {bozuk}", f"{hata}\nDüzeltince queue.json'da bu videonun error satırını sil.")
         kalan = sum(not (x.get("published") or x.get("error")) and bool(x.get("vote") or x.get("date", bugun) >= bugun)
                     for x in videolar)
-        if kalan <= 3:
+        if kalan <= kuyruk.get("az", 3):  # "az": -1 yazılırsa bu uyarı gelmez
             uyar("Kuyruk bitiyor", f"{kalan} video kaldı. Yenilerini Releases'a yükle, queue.json'a ekle.")
         return yaz(f"Kuyrukta {kalan} video kaldı.")
 
