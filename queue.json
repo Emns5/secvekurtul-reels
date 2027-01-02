@@ -17,7 +17,8 @@
       "13:00",
       "18:00"
     ],
-    "2027-01-04": "18:00"
+    "2027-01-04": "18:00",
+    "2027-01-05": "18:00"
   },
   "videos": [
     {
@@ -347,6 +348,14 @@
         "B": "Evde üç annen var, yalnızca biri gerçek 📱\nSiz B dediniz, 'Yardım edin' yazdın. Annen babanı beklemeden yukarı koştu.\nSonra annenin telefonuna senden bir mesaj geldi: \"Sakın eve girme. İçerideki ben değilim.\"\nAnnen kime inansın?\n🅰️ Sana\n🅱️ Mesaja\nKapının önündeki ayakkabıları say, sonra 1. bölüme bak 👟👀\nBunu annene gönder: \"Bana mı inanırdın, mesaja mı?\" 😅\n\nHangisi annen? Final. Baştan izlemek için profile bak.\nKurgudur.\n#gizem #gerilim #anne #secvekurtul"
       },
       "first_comment": "Annen kime inansın? A: Sana. B: Mesaja.",
+      "published": false
+    },
+    {
+      "video": "uc_kez_calarsa_1.mp4",
+      "cover": "uc_kez_calarsa_1.jpg",
+      "date": "2027-01-05",
+      "caption": "Bu akşam telefonu üç kez çalan herkes yok oluyor 📵\nSadece sessizdekiler kurtuluyor.\nAnnenin ilaç alarmı tam 20.00'de çalacak. Saat 19.55.\n🅰️ Ara (üçüncü çalıştan önce açar mı?)\n🅱️ Koş (alarmdan önce yetişir misin?)\nBaşka yolun varsa yaz, 2. bölümde deneyelim.\nAnnenin saatine iyi bak 👀\nTelefonu hep son seste olan arkadaşına gönder, haberi olsun 😅\n\nÜç Kez Çalarsa, 1. bölüm.\nKurgudur.\n#gizem #gerilim #korku #secvekurtul",
+      "first_comment": "A: Ara. B: Koş. Başka yolun varsa onu da yaz.",
       "published": false
     },
     {
